@@ -15,6 +15,9 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler'
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './auth/guards/role/roles.guard';
 import { AuthGuard } from './auth/guards/auth/auth.guard';
+import { PaymentsModule } from './payments/payments.module';
+import { PaymentsController } from './payments.controller';
+import { PaymentsModule } from './payments/payments.module';
 
 
 @Module({
@@ -56,10 +59,12 @@ import { AuthGuard } from './auth/guards/auth/auth.guard';
   
     UsersModule,
   
-    AuthModule
+    AuthModule,
+  
+    PaymentsModule
   
   ],
-  controllers: [AppController],
+  controllers: [AppController, PaymentsController],
   providers: [
     {provide: APP_GUARD, useClass: ThrottlerGuard}, // 1°
     {provide: APP_GUARD, useClass: AuthGuard},      // 2°
