@@ -1,5 +1,6 @@
 import { name_CuponsSchema } from "src/cupons/schemas/cupons.schema";
 import { ColumnOptions, RelationOptions } from "typeorm";
+import { TransactionStatusEnum } from "../types/transaction-status.type";
 
 export const total_TransactionsSchema : ColumnOptions = {
 
@@ -34,3 +35,30 @@ export const user_TransactionSchema : RelationOptions = {
     eager: false
 
 }
+
+export const status_TransactionSchema : ColumnOptions = {
+
+    type: "enum",
+
+    enum: TransactionStatusEnum,
+
+    default: TransactionStatusEnum.PENDING
+
+} as const
+
+
+export const mercadoPagoPreferenceId_TransactionSchema : ColumnOptions = {
+
+    type: "varchar",
+    nullable: true
+
+} as const
+
+
+export const mercadoPagoPaymentId_TransactionSchema : ColumnOptions = {
+
+    type: "varchar",
+    nullable: true
+
+} as const
+
