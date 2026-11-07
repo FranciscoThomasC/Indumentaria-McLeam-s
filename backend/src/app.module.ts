@@ -62,7 +62,7 @@ import { PaymentsController } from './payments/payments.controller';
     PaymentsModule
   
   ],
-  controllers: [AppController, PaymentsController],
+  controllers: [AppController],
   providers: [
     {provide: APP_GUARD, useClass: ThrottlerGuard}, // 1°
     {provide: APP_GUARD, useClass: AuthGuard},      // 2°
