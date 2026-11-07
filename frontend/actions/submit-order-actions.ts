@@ -3,7 +3,7 @@
 import { ErrorResponseSchema, OrderSchema, SuccessResponseSchema } from "@/src/schema";
 import { orderToSubmitT } from "@/src/types/submit-order.types"
 import { revalidateTag } from "next/cache";
-
+import { redirect } from "next/navigation";
 
 export async function submitOrder ( data : unknown, accessToken : string | null ) : Promise<orderToSubmitT> {
 
@@ -11,7 +11,7 @@ export async function submitOrder ( data : unknown, accessToken : string | null 
 
     const orderToJson = JSON.stringify({...order}) ;
 
-    const url = `${process.env.API_URL}/transactions`
+    const url = `${process.env.API_URL}/payments/preference`
 
     const request = await fetch( url, {
 
@@ -42,6 +42,12 @@ export async function submitOrder ( data : unknown, accessToken : string | null 
 
     } ;
 
+    const { initPoint } : {initPoint : string} = responseData
+
+    redirect( initPoint )   // corta la ejecucion y manda al navegador al Checkout Pro
+
+
+    /*
 
     const success = SuccessResponseSchema.parse( responseData ) ;
 
@@ -51,5 +57,6 @@ export async function submitOrder ( data : unknown, accessToken : string | null 
         errors: [] ,
         success: success.message
     }
+    */
 
 }
