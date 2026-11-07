@@ -1,26 +1,75 @@
 import { Injectable } from '@nestjs/common';
-import { CreatePaymentDto } from './dto/create-payment.dto';
-import { UpdatePaymentDto } from './dto/update-payment.dto';
+import { ConfigService } from '@nestjs/config';
+import { MercadoPagoConfig, Preference, Payment } from 'mercadopago';
+import { Transaction } from 'src/transactions/entities/transaction.entity'
 
 @Injectable()
 export class PaymentsService {
-  create(createPaymentDto: CreatePaymentDto) {
-    return 'This action adds a new payment';
+
+  private readonly client! : MercadoPagoConfig ;
+
+
+  constructor( private readonly configService : ConfigService ) {
+
+    this.client = new MercadoPagoConfig(
+      {
+        accessToken: this.configService.get<string>("MERCADO_PAGO_ACCESS_TOKEN")!
+      }
+    )
+
   }
 
-  findAll() {
-    return `This action returns all payments`;
+
+  async createPreference( transaction : Transaction ) {
+
+    const preferenceClient = new Preference( this.client )
+
+
+    const backendUrl = this.configService.get<string>("BACKEND_URL")
+    const siteUrl = this.configService.get<string>("SITE_URL")
+
+
+    const capital = preferenceClient.create(
+      {
+        body: {
+          items: transaction.contents.map( (content) => {
+            
+            return {
+              id: String( content.product.id ),
+              title: content.product.name,
+              quantity: content.quantity,
+              unit_price: content.priceAtTransactionDate,
+              currency_id: "USD"
+            }
+
+          } )
+          ,
+          external_reference: String( transaction.id ),
+          notification_url: `${backendUrl}/payments/webhook`,
+          back_urls: {
+            success: `${siteUrl}/checkout/success`,
+            failure: `${siteUrl}/checkout/failure`,
+            pending: `${siteUrl}/checkout/pending`
+          }
+
+          // auto_return: "approved"  <- activalo solo cuando SITE_URL sea una URL publica https (no localhost), ver paso 7
+
+        }
+      }
+    )
+
+    return capital
+
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} payment`;
+
+  async getPayment ( paymentId : string ) {
+
+    const paymentClient = new Payment(this.client)
+
+    return paymentClient.get( {id: paymentId} )
+
   }
 
-  update(id: number, updatePaymentDto: UpdatePaymentDto) {
-    return `This action updates a #${id} payment`;
-  }
 
-  remove(id: number) {
-    return `This action removes a #${id} payment`;
-  }
 }
