@@ -16,9 +16,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './auth/guards/role/roles.guard';
 import { AuthGuard } from './auth/guards/auth/auth.guard';
 import { PaymentsModule } from './payments/payments.module';
-import { PaymentsController } from './payments.controller';
-import { PaymentsModule } from './payments/payments.module';
-
+import { PaymentsController } from './payments/payments.controller';
 
 @Module({
   imports: [
