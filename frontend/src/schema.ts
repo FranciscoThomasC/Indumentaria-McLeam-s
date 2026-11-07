@@ -129,6 +129,10 @@ export const TransactionResponseSchema = z.object({
     discount: z.coerce.number(),
     cupon: z.string().nullable().optional() ,
     contents: z.array( ContentsSchemas ) ,
+    
+        status: z.enum(["PENDING", "APPROVED", "REJECTED", "CANCELLED"]),
+
+
 })
 
 
