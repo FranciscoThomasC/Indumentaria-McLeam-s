@@ -9,6 +9,7 @@ import { endOfDay, isValid, parseISO, startOfDay } from 'date-fns';
 import { CuponsService } from 'src/cupons/cupons.service';
 import { JwtPayloadT } from 'src/common/types/jwt.types';
 import { RoleEnum } from 'src/common/types/role.types';
+import { TransactionStatusEnum } from './types/transaction-status.type';
 
 
 @Injectable()
@@ -32,11 +33,19 @@ export class TransactionsService {
 
   async create(createTransactionDto: CreateTransactionDto, userId : string) {
 
+    let createdTransaction! : Transaction ;
+    
     await this.productRepository$.manager.transaction( async ( transactionEntityManager ) => {
 
       const transaction = new Transaction() ;
       
       transaction.userId = userId ;
+
+      //MP
+      transaction.status = TransactionStatusEnum.PENDING ;
+
+      transaction.contents = [];
+
 
       const totalPrice = createTransactionDto.contents.reduce( (total, item) => total + (item.quantity * item.priceAtTransactionDate) , 0)
 
@@ -56,6 +65,7 @@ export class TransactionsService {
 
       }
     
+      await transactionEntityManager.save( transaction ) ;
   
       for( const contents of createTransactionDto.contents ) {
   
@@ -77,7 +87,10 @@ export class TransactionsService {
           throw new BadRequestException( this.errors ) ;
         } 
         
-        productToBuy.inventory -= contents.quantity ;
+
+        // el stock se descuenta recien cuando Mercado Pago confirma el pago (markAsApproved)
+
+        //productToBuy.inventory -= contents.quantity ;
         
 
         const transactionContent = new TransactionContents() ;
@@ -91,13 +104,15 @@ export class TransactionsService {
 
         await transactionEntityManager.save( transactionContent ) ;
 
+        transaction.contents.push( transactionContent )
+
       }
+
+      createdTransaction = transaction
 
     } )
 
-    return {
-      message: "Purchase registered successfully"
-    }
+    return createdTransaction
 
   }
 
@@ -291,6 +306,86 @@ export class TransactionsService {
     await this.transactionRepository$.remove( transaction ) ;
 
     return {message: `#${id} Transaction deleted`}
+
+  }
+
+
+
+  async setPreferenceId( transactionId : number, preferenceId : string ) {
+
+    await this.transactionRepository$.update( transactionId, {mercadoPagoPreferenceId: preferenceId } )
+
+  }
+
+
+  async marksApproved ( transactionId : number, mercadoPagoPaymentId : string ) {
+
+    const transaction = await this.transactionRepository$.findOne(
+      {
+        where: {id: transactionId },
+        relations: {contents: {product: true }}
+      }
+    ) ;
+
+    if(!transaction) throw new NotFoundException( `Transaction #${transactionId} not founded` );
+
+    if( transaction.status === TransactionStatusEnum.APPROVED ) return transaction ; // Mercado Pago puede reenviar el mismo webhook
+
+
+    await this.productRepository$.manager.transaction( async (entityManager) => {
+
+      for( const content of transaction.contents ) {
+
+        const product = await entityManager.findOneBy( Product, {id: content.product.id} )
+
+
+        if( !product || content.quantity > product.inventory ) {
+
+          transaction.status = TransactionStatusEnum.REJECTED ;
+
+          await entityManager.save( transaction )
+
+
+          throw new BadRequestException( `Not enough stock to approve transaction #${transactionId}` ) ;
+
+        }
+
+
+        product.inventory -= content.quantity ;
+
+        await entityManager.save(product)
+
+      }
+
+      transaction.status = TransactionStatusEnum.APPROVED ;
+
+      transaction.mercadoPagoPaymentId = mercadoPagoPaymentId ;
+
+
+      await entityManager.save( transaction )
+
+    } )
+
+    return transaction
+
+  }
+
+
+
+  async markAsRejected( transactionId : number, mercadoPagoPaymentId? : string ) {
+
+    const transaction = await this.transactionRepository$.findOneBy( {id: transactionId} ) ;
+
+
+    if( !transaction ) throw new NotFoundException( `Transaction #${transactionId} not founded` ) ;
+
+
+    transaction.status = TransactionStatusEnum.REJECTED ;
+
+
+    if( mercadoPagoPaymentId ) transaction.mercadoPagoPaymentId = mercadoPagoPaymentId ;
+
+    return this.transactionRepository$.save( transaction )
 
   }
 

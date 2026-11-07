@@ -14,6 +14,7 @@ import { CuponsModule } from 'src/cupons/cupons.module';
     CuponsModule 
   ] ,
   controllers: [TransactionsController],
-  providers: [TransactionsService]
+  providers: [TransactionsService],
+  exports: [TransactionsService]
 })
 export class TransactionsModule {}
