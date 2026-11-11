@@ -25,8 +25,8 @@ export class PaymentsService {
     const preferenceClient = new Preference( this.client )
 
 
-    const backendUrl = this.configService.get<string>("BACKEND_URL")
-    const siteUrl = this.configService.get<string>("SITE_URL")
+    const backendUrl = this.configService.getOrThrow<string>("BACKEND_URL")
+    const siteUrl = this.configService.getOrThrow<string>("SITE_URL")
 
 
     const items = transaction.contents.map( (content) => {
