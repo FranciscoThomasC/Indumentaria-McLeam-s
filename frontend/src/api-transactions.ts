@@ -1,4 +1,4 @@
-import { TransactionsResponseSchema } from "./schema";
+import { TransactionsResponseSchema, TopProductsWeeklyResponseSchema } from "./schema";
 
 export async function getSalesByDate(date: string, accessToken? : string | null ) {
 
@@ -30,4 +30,28 @@ export async function getSalesByDate(date: string, accessToken? : string | null 
     
     return transactions
 
-}   
+}
+
+
+export async function getTopProductsWeekly( weeks : number, accessToken? : string | null ) {
+
+
+    const req = await fetch( 
+        `/api/transactions/top-products-weekly?weeks=${weeks}`
+        ,
+        {
+            headers: accessToken ? {Authorization: `Bearer ${accessToken}`} : undefined ,
+            cache: "no-store"
+        }
+    );
+
+
+    if( !req.ok ) throw new Error( "Could not load the best-selling products per week" ) ;
+
+
+    const response = await req.json() ;
+
+
+    return TopProductsWeeklyResponseSchema.parse( response )
+
+}
