@@ -141,6 +141,13 @@ export const CategoryFormSchema = z.object({
 })
 
 
+export const TopProductWeekSchema = z.object({
+    weekStart: z.string(),
+    productId: z.number().nullable(),
+    productName: z.string().nullable(),
+    units: z.coerce.number()
+})
+
 
 export const TransactionsResponseSchema = z.array( TransactionResponseSchema ) ;
 
@@ -158,3 +165,5 @@ export type transactionT = z.infer< typeof TransactionResponseSchema > ;
 
 
 export type categoryT = z.infer< typeof CategorySchema >
+
+export const TopProductsWeeklyResponseSchema = z.array( TopProductWeekSchema )
