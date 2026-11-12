@@ -5,11 +5,12 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Product } from 'src/products/entities/product.entity';
 import { Transaction, TransactionContents } from './entities/transaction.entity';
 import { Between, FindManyOptions, FindOptionsWhere, Repository } from 'typeorm';
-import { endOfDay, isValid, parseISO, startOfDay } from 'date-fns';
+import { endOfDay, format, isValid, parseISO, startOfDay, subWeeks, startOfWeek } from 'date-fns';
 import { CuponsService } from 'src/cupons/cupons.service';
 import { JwtPayloadT } from 'src/common/types/jwt.types';
 import { RoleEnum } from 'src/common/types/role.types';
 import { TransactionStatusEnum } from './types/transaction-status.type';
+import { topProductWeekT } from './types/top-product-week.type';
 
 
 @Injectable()
@@ -388,5 +389,60 @@ export class TransactionsService {
     return this.transactionRepository$.save( transaction )
 
   }
+
+
+    async findTopProductPerWeek( weeks : number ) {
+
+    // Semana de lunes a domingo en hora argentina (transactionDate se guarda en UTC)
+    const weekStartSql = `date_trunc('week', (tx.transactionDate AT TIME ZONE 'UTC') AT TIME ZONE 'America/Argentina/Buenos_Aires')`
+
+
+    // 1) QueryBuilder: unidades vendidas por semana y por producto (solo APPROVED, últimas N semanas)
+    const sales = await this.transactionContentsRepository$
+      .createQueryBuilder('contents')
+      .innerJoin('contents.transaction', 'tx')
+      .innerJoin('contents.product', 'product')
+      .select(`to_char(${weekStartSql}, 'YYYY-MM-DD')`, 'weekStart')
+      .addSelect('product.id', 'productId')
+      .addSelect('product.name', 'productName')
+      .addSelect('SUM(contents.quantity)::int', 'units')
+      .where('tx.status = :status', { status: TransactionStatusEnum.APPROVED })
+      .andWhere(
+        `${weekStartSql} >= date_trunc('week', now() AT TIME ZONE 'America/Argentina/Buenos_Aires') - (:weeksBack)::int * interval '1 week'`,
+        { weeksBack: weeks - 1 }
+      )
+      .groupBy(weekStartSql)
+      .addGroupBy('product.id')
+      .addGroupBy('product.name')
+      .getRawMany<{ weekStart : string, productId : number, productName : string, units : number }>()
+
+
+    // 2) TypeScript: el más vendido de cada semana (si empatan, por nombre) y las semanas sin ventas en null
+    // 'en-CA' devuelve la fecha con formato 2026-11-11
+    const todayInArgentina = new Date().toLocaleDateString( 'en-CA', { timeZone: 'America/Argentina/Buenos_Aires' } )
+
+    const currentWeekStart = startOfWeek( parseISO( todayInArgentina ), { weekStartsOn: 1 } )
+
+    const topProducts : topProductWeekT[] = []
+
+    for( let i = 0 ; i < weeks ; i++ ) {
+
+      const weekStart = format( subWeeks( currentWeekStart, i ), 'yyyy-MM-dd' )
+
+      const topOfTheWeek = sales
+        .filter( (sale) => sale.weekStart === weekStart )
+        .sort( (a, b) => b.units - a.units || a.productName.localeCompare( b.productName ) )[0]
+
+      topProducts.push( topOfTheWeek ?? { weekStart, productId: null, productName: null, units: 0 } )
+
+    }
+
+    return topProducts
+
+  }
+
+
+  
+
 
 }

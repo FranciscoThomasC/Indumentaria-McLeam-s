@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query, DefaultValuePipe, ParseIntPipe } from '@nestjs/common';
 import { TransactionsService } from './transactions.service';
 import { CreateTransactionDto } from './dto/create-transaction.dto';
 import { UpdateTransactionDto } from './dto/update-transaction.dto';
@@ -28,6 +28,17 @@ export class TransactionsController {
     return this.transactionsService.findAll( transactionDate, requester ) ;
   
   }
+
+  @Auth( RoleEnum.ADMIN )
+  @Get( 'stats/top-products-weekly' )
+  findTopProductPerWeek( @Query('weeks', new DefaultValuePipe(8), ParseIntPipe) weeks : number ) {
+
+    const safeWeeks = Math.min( Math.min( Math.max( weeks, 1 ), 12 ) )
+
+    return this.transactionsService.findTopProductPerWeek( safeWeeks )
+
+  }
+
 
   @Auth()
   @Get(':id')
