@@ -3,6 +3,8 @@ import Heading from "@/components/ui/Heading";
 import { getSalesByDate } from "@/src/api-transactions";
 import { QueryClient, dehydrate, HydrationBoundary } from "@tanstack/react-query"
 import { format } from "date-fns";
+import TopProductsWeeklyChart from "@/components/sales/TopProductsWeeklyChart";
+
 
 export default async function SalesPage () {
 
@@ -26,6 +28,8 @@ export default async function SalesPage () {
             <p className="text-lg" >
                 In this section are the sales, use the calendar for filter by date 
             </p>
+
+            <TopProductsWeeklyChart />
 
             <HydrationBoundary state={ dehydrate(queryClient) } >
                 <TransactionFilter/>
