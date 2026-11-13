@@ -7,6 +7,7 @@ import { TrimPipe } from 'src/common/pipes/trim-param/trim.pipe';
 import { Public } from 'src/common/decorators/public.decorator';
 import { Auth } from 'src/common/decorators/auth.decorator';
 import { RoleEnum } from 'src/common/types/role.types';
+import { ReorderCategoriesDto } from './dto/reorder-categories.dto';
 
 @Controller('categories')
 export class CategoriesController {
@@ -46,6 +47,15 @@ export class CategoriesController {
   }
 
 
+  @Auth( RoleEnum.ADMIN )
+  @Patch( "reorder" )
+  reorder( @Body() reorderCategoriesDto : ReorderCategoriesDto ) {
+
+    return this.categoriesService.reorder( reorderCategoriesDto.ids )
+
+  }
+
+  
   @Auth( RoleEnum.ADMIN )
   @Patch(':id')
   update(@Param('id', IdValidationPipe) id: string, @Body() updateCategoryDto: UpdateCategoryDto) {

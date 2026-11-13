@@ -1,9 +1,9 @@
-import { HttpException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Category } from './entities/category.entity';
-import { FindManyOptions, Repository } from 'typeorm';
+import { EntityManager, FindManyOptions, Repository } from 'typeorm';
 
 @Injectable()
 export class CategoriesService {
@@ -28,12 +28,21 @@ export class CategoriesService {
 
 
   findAll() {
-    return this.categoryRepository$.find() 
+    return this.categoryRepository$
+      .createQueryBuilder( "category" )
+      .orderBy( "COALESCE(category.displayOrder, category.id)", "ASC" )
+      .addOrderBy( "category.id", "ASC" )
+      .getMany()
   }
 
 
+
   findAllAndLength () {
-    return this.categoryRepository$.findAndCount() ;
+    return this.categoryRepository$
+      .createQueryBuilder( "category" )
+      .orderBy( "COALESCE(category.displayOrder, category.id)", "ASC" )
+      .addOrderBy( "category.id", "ASC" )
+      .getManyAndCount()
   }
 
 
@@ -103,5 +112,33 @@ export class CategoriesService {
     return `Category #${id} deleted`
 
   }
+
+
+  async reorder ( ids : number[] ) {
+
+    const categories = await this.categoryRepository$.find( {select: {id: true}} )
+
+
+    const includesEveryCategory = ids.length === categories.length  &&  categories.every( (category) => ids.includes( category.id ) ) ;
+
+
+    if( !includesEveryCategory ) throw new BadRequestException( "The new order must include every category exactly once" ) ;
+
+
+
+    await this.categoryRepository$.manager.transaction( async ( entityManager : EntityManager ) => {
+
+      for( const [index, id] of ids.entries() ) {
+
+        await entityManager.update( Category, {id }, {displayOrder: index + 1 }  )
+
+      }
+
+    } )
+
+    return {message: "Categories order updated"}
+
+  }
+
 
 }

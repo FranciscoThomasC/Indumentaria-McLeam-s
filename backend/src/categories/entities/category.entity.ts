@@ -1,7 +1,7 @@
 import { Product } from "src/products/entities/product.entity"
 import { ProductReferenceForCategory } from "src/products/utils/productReferenceForCategory"
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm"
-import { nameCategorySchema } from "../schemas/category.schema"
+import { displayOrderCategorySchema, nameCategorySchema } from "../schemas/category.schema"
 
 @Entity()
 export class Category {
@@ -12,6 +12,10 @@ export class Category {
 
     @Column( nameCategorySchema )
     name! : string
+
+
+    @Column( displayOrderCategorySchema )
+    displayOrder! : number | null
 
 
     @OneToMany( () => Product, ProductReferenceForCategory, {cascade: true} )
