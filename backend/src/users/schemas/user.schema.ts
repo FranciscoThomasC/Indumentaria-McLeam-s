@@ -38,3 +38,12 @@ export const roleUserSchema : ColumnOptions = {
     enum: RoleEnum,
     default: RoleEnum.USER
 } as const
+
+
+export const celUserSchema : ColumnOptions = {
+
+    type: "varchar",
+    length: 20,
+    nullable: true
+
+} as const 

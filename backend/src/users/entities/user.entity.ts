@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm"
-import { emailUserSchema, hashedRefreshTokenUserSchema, nameUserSchema, passwordUserSchema, roleUserSchema } from "../schemas/user.schema"
+import { celUserSchema, emailUserSchema, hashedRefreshTokenUserSchema, nameUserSchema, passwordUserSchema, roleUserSchema } from "../schemas/user.schema"
 import { Exclude } from "class-transformer"
 import { Transaction } from "src/transactions/entities/transaction.entity"
 import { RoleEnum } from "src/common/types/role.types"
@@ -26,6 +26,10 @@ export class User {
 
     @Column( roleUserSchema )
     role! : RoleEnum
+
+
+    @Column( celUserSchema )
+    cel! : string | null
 
 
     @Column( hashedRefreshTokenUserSchema )
