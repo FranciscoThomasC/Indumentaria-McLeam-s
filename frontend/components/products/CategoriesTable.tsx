@@ -171,8 +171,8 @@ export default function CategoriesTable ( {categories} : categoriesTablePropsT )
                                         onDragEnd={ () => setDraggedId( null ) }
                                         className={`cursor-grab active:cursor-grabbing ${ draggedId === category.id ? "opacity-50 bg-lime-50" : "" }`}
                                     >
-
-<                                       td className="py-2 pl-4 pr-3 text-lg text-gray-500 whitespace-nowrap select-none sm:pl-0" >
+                                        
+                                       <td className="py-2 pl-4 pr-3 text-lg text-gray-500 whitespace-nowrap select-none sm:pl-0" >
                                             <span aria-hidden="true" >⠿</span> {index + 1}
                                         </td>
 
