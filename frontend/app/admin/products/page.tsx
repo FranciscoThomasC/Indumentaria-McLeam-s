@@ -48,7 +48,8 @@ export default async function ProductsPage ( {searchParams} : searchParamsT ) {
     const totalPages = Math.ceil( total / PRODUCTS_PER_PAGE )
 
 
-    if( +page > totalPages ) redirect( "/admin/products?page=1" )  ;
+    // Con 0 productos totalPages es 0: sin el primer chequeo, page=1 se redirige a sí misma en loop
+    if( totalPages > 0 && +page > totalPages ) redirect( "/admin/products?page=1" )  ;
 
 
     return(
