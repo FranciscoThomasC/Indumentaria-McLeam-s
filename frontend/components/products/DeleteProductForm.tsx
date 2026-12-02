@@ -10,7 +10,7 @@ type productDeleteFormPropsT = {
     canDelete : boolean ,
 }
 
-const CONFIRMATION_PHRASE = "delete product" as const ;
+const CONFIRMATION_PHRASE = "eliminar producto" as const ;
 
 
 export default function DeleteProductForm ( {productId, accessToken, canDelete} : productDeleteFormPropsT  ) {
@@ -44,10 +44,10 @@ export default function DeleteProductForm ( {productId, accessToken, canDelete} 
                 type="button"
                 onClick={ () => canDelete && setIsOpen(true) }
                 disabled={ !canDelete }
-                title={ !canDelete ? "Can't delete: this product has purchases history. Disableit instead." : undefined }
+                title={ !canDelete ? "No se puede eliminar: este producto tiene compras registradas. Desactivalo en su lugar." : undefined }
                 className="text-red-700 hover:text-red-800 cursor-pointer p-2 bg-pink-50 text-md font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             >
-                Delete
+                Eliminar
             </button>
 
             {
@@ -57,10 +57,10 @@ export default function DeleteProductForm ( {productId, accessToken, canDelete} 
 
                         <article className="bg-zinc-100 rounded-lg shadow-lg p-4 w-full max-w-sm space-y-4">
 
-                            <h2 className="text-lg text-start font-bold text-gray-900">Delete product</h2>
+                            <h2 className="text-lg text-start font-bold text-gray-900">Eliminar producto</h2>
 
                             <p className="text-sm text-gray-600 text-center" >
-                                This action can&apos;t be undone.<br/> Type <span className="font-bold">&quot;{CONFIRMATION_PHRASE}&quot;</span> to confirm.
+                                Esta acción no se puede deshacer.<br/> Escribí <span className="font-bold">&quot;{CONFIRMATION_PHRASE}&quot;</span> para confirmar.
                             </p>
 
                             <form action={handleDeleteProduct} className="space-y-4">
@@ -82,7 +82,7 @@ export default function DeleteProductForm ( {productId, accessToken, canDelete} 
                                         onClick={handleClose}
                                         className="rounded py-2 px-6 font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200"
                                     >
-                                        Cancel
+                                        Cancelar
                                     </button>
 
                                     
@@ -91,7 +91,7 @@ export default function DeleteProductForm ( {productId, accessToken, canDelete} 
                                         disabled={!isConfirmed}
                                         className="rounded py-2 px-6 font-semibold text-white bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
-                                        Confirm Delete
+                                        Confirmar eliminación
                                     </button>
 
 

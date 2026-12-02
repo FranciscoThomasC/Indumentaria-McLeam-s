@@ -46,7 +46,7 @@ export async function getTopProductsWeekly( weeks : number, accessToken? : strin
     );
 
 
-    if( !req.ok ) throw new Error( "Could not load the best-selling products per week" ) ;
+    if( !req.ok ) throw new Error( "No se pudieron cargar los productos más vendidos por semana" ) ;
 
 
     const response = await req.json() ;

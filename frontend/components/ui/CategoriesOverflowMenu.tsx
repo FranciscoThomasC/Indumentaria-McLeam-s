@@ -26,8 +26,8 @@ export default function CategoriesOverflowMenu ( {categories} : categoriesOverfl
         <>
             <IconButton
                 onClick={handleOpen}
-                title="View more categories"
-                aria-label="More categories"
+                title="Ver más categorías"
+                aria-label="Más categorías"
                 aria-controls={isOpen ? "categories-overflow-menu" : undefined}
                 aria-haspopup="true"
                 aria-expanded={isOpen ? "true" : undefined}

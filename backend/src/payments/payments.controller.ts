@@ -90,7 +90,7 @@ export class PaymentsController {
     const secret = this.configService.get<string>('MERCADO_PAGO_WEBHOOK_SECRET') ;
 
 
-    if( !secret || !xSignature ) throw new UnauthorizedException("Missing webhook signature") ;
+    if( !secret || !xSignature ) throw new UnauthorizedException("Falta la firma del webhook") ;
 
 
     const parts = xSignature.split(',').reduce< Record< string, string > >( (acc, part) => {
@@ -109,7 +109,7 @@ export class PaymentsController {
     const expectHash = crypto.createHmac( 'sha256', secret ).update( manifest ).digest('hex')
 
 
-    if( expectHash !== parts.v1 ) throw new UnauthorizedException('Invalid webhook signature') ;
+    if( expectHash !== parts.v1 ) throw new UnauthorizedException('Firma del webhook inválida') ;
 
   }
 

@@ -18,7 +18,7 @@ export default function Pagination ( {currentPage, totalPages, baseUrl} : pagina
                 currentPage > 1 && (
 
                     <Link
-                        href={`${baseUrl}?page=${currentPage - 1}`}
+                        href={`${baseUrl}?pagina=${currentPage - 1}`}
                         className="px-4 py-2 text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:z-20 focus:outline-offset-0"
                     >
                         &laquo;
@@ -31,7 +31,7 @@ export default function Pagination ( {currentPage, totalPages, baseUrl} : pagina
                     
                     <Link
                         key={pageNum}
-                        href={`${baseUrl}?page=${pageNum}`}
+                        href={`${baseUrl}?pagina=${pageNum}`}
                         className={`${currentPage === pageNum && 'font-black'} px-4 py-2 text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:z-20 focus:outline-offset-0`}
                     >
                         {pageNum}
@@ -44,7 +44,7 @@ export default function Pagination ( {currentPage, totalPages, baseUrl} : pagina
                 currentPage < totalPages && (
 
                     <Link
-                        href={`${baseUrl}?page=${currentPage + 1}`}
+                        href={`${baseUrl}?pagina=${currentPage + 1}`}
                         className="px-4 py-2 text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:z-20 focus:outline-offset-0"
                     >
                         &raquo;

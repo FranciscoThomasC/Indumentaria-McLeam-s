@@ -4,7 +4,7 @@ import { IsNotEmpty } from 'class-validator';
 
 export class UpdateCuponDto extends PartialType(CreateCuponDto) {
 
-    @IsNotEmpty( {message: "Porcentage is required to the update"} )
+    @IsNotEmpty( {message: "El porcentaje es obligatorio para actualizar"} )
     porcentage! : number
 
 }

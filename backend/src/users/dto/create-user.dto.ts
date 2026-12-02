@@ -3,21 +3,21 @@ import { passwordRegex } from 'src/common/regex/some-regex';
 
 export class CreateUserDto {
 
-    @IsEmail( {}, {message: "Email is not in a valid format."} )
+    @IsEmail( {}, {message: "El email no tiene un formato válido"} )
     email! : string 
 
 
     @IsString()
-    @MinLength( 8, {message: "The password must be at least 8 characters long"} )
-    @MaxLength( 72, {message: "The password is too long"} )
-    @Matches( passwordRegex, {message: "The password must contain uppercase letters, lowercase letters, and numbers."} )
-    @IsStrongPassword( {minLength: 8}, {message: "The password must be at least 8 characters long"} )
+    @MinLength( 8, {message: "La contraseña debe tener al menos 8 caracteres"} )
+    @MaxLength( 72, {message: "La contraseña es demasiado larga"} )
+    @Matches( passwordRegex, {message: "La contraseña debe tener mayúsculas, minúsculas y números"} )
+    @IsStrongPassword( {minLength: 8}, {message: "La contraseña debe tener al menos 8 caracteres"} )
     password! : string
 
     
     @IsString()
-    @MinLength(2, {message: 'The name must contain at least 2 characters'})
-    @MaxLength(50, {message: 'The name is too long'})
+    @MinLength(2, {message: 'El nombre debe tener al menos 2 caracteres'})
+    @MaxLength(50, {message: 'El nombre es demasiado largo'})
     name !: string;
 
 }

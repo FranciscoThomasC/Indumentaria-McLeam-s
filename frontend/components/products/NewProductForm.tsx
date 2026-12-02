@@ -36,7 +36,7 @@ export default function NewProductForm ( {children} : childrenProps ) {
             
             toast.success( state.success ) 
             
-            theRouter.push("/admin/products")
+            theRouter.push("/admin/productos")
         }
 
 
@@ -51,7 +51,7 @@ export default function NewProductForm ( {children} : childrenProps ) {
             <input 
                 type="submit"
                 className="rounded bg-lime-400 font-bold py-2 w-full cursor-pointer"
-                value="Add Product"
+                value="Agregar producto"
 
             />
 

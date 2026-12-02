@@ -25,7 +25,7 @@ export default function ProductsInCartSection () {
     
         <section className="bg-stone-100" >
             <h2 className="text-xl text-center font-bold text-grey-900">
-                Sales Summary
+                Resumen de compra
             </h2>
 
             <ul role="list" className="mt-6 divide-y divide-gray-200 border-t border-gray-200 text-sm font-medium text-gray-500" >
@@ -44,7 +44,7 @@ export default function ProductsInCartSection () {
             <dl className="space-y-6 border-t border-gray-300 py-6 text-sm font-medium text-slate-700" >
                 
                 {discount 
-                    ? (<Amount label="Discount" amount={"- "+discountCurrency} discount={true} />) 
+                    ? (<Amount label="Descuento" amount={"- "+discountCurrency} discount={true} />) 
                     :  null
                 }
 

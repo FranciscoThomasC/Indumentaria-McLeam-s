@@ -3,22 +3,22 @@ import { ProductReferenceForCategory } from "src/products/utils/productReference
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm"
 import { displayOrderCategorySchema, nameCategorySchema } from "../schemas/category.schema"
 
-@Entity()
+@Entity( "categorias" )
 export class Category {
 
     @PrimaryGeneratedColumn()
     id! : number
 
 
-    @Column( nameCategorySchema )
+    @Column( {...nameCategorySchema, name: "nombre"} )
     name! : string
 
 
-    @Column( displayOrderCategorySchema )
+    @Column( {...displayOrderCategorySchema, name: "orden"} )
     displayOrder! : number | null
 
 
     @OneToMany( () => Product, ProductReferenceForCategory, {cascade: true} )
     products! : Product[]
-    
+
 }

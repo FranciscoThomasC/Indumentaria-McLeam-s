@@ -2,11 +2,11 @@ import { IsEmail, IsNotEmpty, IsString } from "class-validator";
 
 export class LoginDto {
 
-    @IsEmail( {}, {message: "The email format is not valid"} )
+    @IsEmail( {}, {message: "El formato del email no es válido"} )
     email! : string
 
     @IsString()
-    @IsNotEmpty({message: "The password is required"})
+    @IsNotEmpty({message: "La contraseña es obligatoria"})
     password! : string
 
 }

@@ -44,7 +44,7 @@ export default function EditCategoryForm ( {children} : childrenPropsT ) {
 
             toast.success( state.success ) ;
 
-            theRouter.push( "/admin/categories" ) ;
+            theRouter.push( "/admin/categorias" ) ;
 
         }
 
@@ -60,7 +60,7 @@ export default function EditCategoryForm ( {children} : childrenPropsT ) {
             <input 
                 type="submit" 
                 className="rounded bg-lime-400 font-bold py-2 w-full cursor-pointer"
-                value="Edit Category"
+                value="Guardar categoría"
             />
 
         </form>

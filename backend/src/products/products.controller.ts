@@ -104,7 +104,7 @@ export class ProductsController {
     @UploadedFiles( uploadImageFileOptions ) files : Express.Multer.File[]
   ) {
     if( !files?.length ) {
-      throw new BadRequestException("At least one image is required for this request")
+      throw new BadRequestException("Se requiere al menos una imagen")
     }
     return this.productsService.uploadImage( +id, files )
 
@@ -119,7 +119,7 @@ export class ProductsController {
     @UploadedFiles( uploadImageFileOptionsRequired ) files : Express.Multer.File[]
   ) {
     if( !files?.length ) {
-      throw new BadRequestException("At least one image is required for this request")
+      throw new BadRequestException("Se requiere al menos una imagen")
     }
     return this.productsService.uploadImage( +id, files )
   }
@@ -132,7 +132,7 @@ export class ProductsController {
     @UploadedFiles(uploadImageFileOptionsRequired) files : Express.Multer.File[]
   ) {
 
-    if( !files?.length ) throw new BadRequestException("At least one image is required") ;
+    if( !files?.length ) throw new BadRequestException("Se requiere al menos una imagen") ;
 
     return this.productsService.uploadImageStandalone( files )
 

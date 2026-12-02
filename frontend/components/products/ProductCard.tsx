@@ -51,7 +51,7 @@ export default function ProductCard ( {product} : productPropsT ) {
                                 type="button"
                                 onClick={showPreviousImage}
                                 className="absolute left-0 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-1 shadow"
-                                aria-label="Previous image"
+                                aria-label="Imagen anterior"
                             >
                                 <ChevronLeftIcon className="w-5 h-5 text-gray-700" />
                             </button>
@@ -60,7 +60,7 @@ export default function ProductCard ( {product} : productPropsT ) {
                                 type="button"
                                 onClick={showNextImage}
                                 className="absolute right-0 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-1 shadow"
-                                aria-label="Next image"
+                                aria-label="Imagen siguiente"
                             >
                                 <ChevronRightIcon className="w-5 h-5 text-gray-700" />
                             </button>
@@ -89,7 +89,7 @@ export default function ProductCard ( {product} : productPropsT ) {
             {
                 isOutOfStock
                     ? ( <AddProductButton product={product} /> )
-                    : ( <p className="out-stock">Out Of Stock</p> )
+                    : ( <p className="out-stock">Sin stock</p> )
             }
 
 

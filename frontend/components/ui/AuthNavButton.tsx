@@ -73,7 +73,7 @@ export default function AuthNavButton () {
     if( !user ) {
 
         return (
-            <Link href="/login" className="text-slate-100 rounded-full hover:text-teal-600 p-2" aria-label="Sign in">
+            <Link href="/ingresar" className="text-slate-100 rounded-full hover:text-teal-600 p-2" aria-label="Iniciar sesión">
                 <UserIcon className="w-9 h-9 p-1.5 rounded-full border-2 border-slate-400/60 hover:border-teal-600" />
             </Link>
         )
@@ -89,7 +89,7 @@ export default function AuthNavButton () {
                 type="button"
                 onClick={ () => setIsOpen( (prev) => !prev ) }
                 className="text-amber-100 hover:text-teal-600 p-2 flex items-center gap-1"
-                aria-label="My Account"
+                aria-label="Mi cuenta"
                 aria-expanded={isOpen}
             >
                 <UserIcon className="w-9 h-9 p-1.5 rounded-full border border-slate-400/60 hover:border-teal-600" />
@@ -110,20 +110,20 @@ export default function AuthNavButton () {
                         <div className="divide-y divide-slate-300/70" >
                             
                             <Link
-                                href="/admin/products"
+                                href="/admin/productos?pagina=1"
                                 onClick={ () => setIsOpen(false) }
                                 className="block px-4 py-2 text-sm text-slate-800 hover:bg-amber-300"
                             >
-                                <span className="font-semibold">Admin: </span> Edit Products
+                                <span className="font-semibold">Admin: </span> Editar productos
                             </Link>
 
 
                             <Link
-                                href="/admin/sales"
+                                href="/admin/ventas"
                                 onClick={ () => setIsOpen(false) }
                                 className="block px-4 py-2 text-sm text-slate-800 hover:bg-amber-300"
                             >
-                                <span className="font-semibold">Admin: </span>View All Orders
+                                <span className="font-semibold">Admin: </span>Ver todos los pedidos
                             </Link>
 
                         </div>
@@ -133,19 +133,19 @@ export default function AuthNavButton () {
 
 
                 <Link
-                    href="/account/orders"
+                    href="/mi-cuenta/pedidos"
                     onClick={ () => setIsOpen(false) }
                     className="block px-4 py-2 text-sm text-slate-800 hover:bg-amber-300 bg-"
                 >
-                    My Orders
+                    Mis pedidos
                 </Link>
 
                 <Link
-                    href="/account"
+                    href="/mi-cuenta"
                     onClick={ () => setIsOpen(false) }
                     className="block px-4 py-2 text-sm text-slate-800 hover:bg-amber-300 bg-"
                 >
-                    Edit Profile
+                    Editar perfil
                 </Link>
 
                 <button
@@ -153,7 +153,7 @@ export default function AuthNavButton () {
                     onClick={handleLogout}
                     className="block w-full text-left px-4 py-2 text-sm text-red-700 hover:bg-amber-100 bg-"
                 >
-                    Log Out
+                    Cerrar sesión
                 </button>
 
             </article>

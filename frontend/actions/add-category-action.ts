@@ -71,7 +71,7 @@ export async function addNewCategory( accessToken : string | null , prevState : 
 
     return {
         errors: [],
-        success: `Category ${response.name} added successfully`
+        success: `Categoría ${response.name} agregada`
     }
 
 }

@@ -3,11 +3,11 @@ import { ArrayNotEmpty, ArrayUnique, IsArray, IsInt, IsPositive } from 'class-va
 
 export class ReorderCategoriesDto {
 
-    @IsArray( {message: "ids must be a list"} )
-    @ArrayNotEmpty( {message: "The list of categories can not be empty"} )
-    @ArrayUnique( {message: "A category can not appear twice"} )
-    @IsInt( {each: true, message: "Every id must be a integer"  } )
-    @IsPositive( {each: true, message: "Every id must be positive"} )
+    @IsArray( {message: "ids debe ser una lista"} )
+    @ArrayNotEmpty( {message: "La lista de categorías no puede estar vacía"} )
+    @ArrayUnique( {message: "Una categoría no puede aparecer dos veces"} )
+    @IsInt( {each: true, message: "Cada id debe ser un número entero"  } )
+    @IsPositive( {each: true, message: "Cada id debe ser positivo"} )
     ids! : number[]
 
 }

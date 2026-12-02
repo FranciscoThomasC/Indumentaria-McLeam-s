@@ -34,7 +34,7 @@ export class ProductsService {
 
       let errors : string[] = [] ;
 
-      errors.push( "The category doesn't exist" )
+      errors.push( "La categoría no existe" )
 
       throw new NotFoundException( errors )
 
@@ -114,8 +114,9 @@ export class ProductsService {
     
     const linkedRows = await this.transactionContentsRepository$
       .createQueryBuilder('trans_contents')
-      .select('DISTINCT trans_contents.productId', 'productId')
-      .where('trans_contents.productId IN (:...ids)', {ids: products.length ? products.map( (product) => product.id ) : [0] }) 
+      // TypeORM traduce 'trans_contents.product' a la columna producto_id
+      .select('DISTINCT trans_contents.product', 'productId')
+      .where('trans_contents.product IN (:...ids)', {ids: products.length ? products.map( (product) => product.id ) : [0] }) 
       .getRawMany()
     ;
 
@@ -150,7 +151,7 @@ export class ProductsService {
       }
     ) ;
 
-    if( !product ) throw new NotFoundException( `The #${id} product doesn't exist` ) ;
+    if( !product ) throw new NotFoundException( `El producto #${id} no existe` ) ;
 
 
     return product 
@@ -180,7 +181,7 @@ export class ProductsService {
 
         let errors : string[] = [] ;
 
-        errors.push( "The respective category doen't exist" ) ;
+        errors.push( "La categoría indicada no existe" ) ;
 
         throw new NotFoundException( errors ) ;
 
@@ -202,7 +203,7 @@ export class ProductsService {
     await this.productsRepository$.update( id, {isActive: true} )
 
     return {
-      message: `Product #${id} is visible on the storefront again`
+      message: `El producto #${id} vuelve a estar visible en la tienda`
     }
 
   }
@@ -215,7 +216,7 @@ export class ProductsService {
     await this.productsRepository$.update( id, {isActive: false} )
 
     return {
-      message: `Product #${id} has been hidden from the storefront`
+      message: `El producto #${id} se ocultó de la tienda`
     }
 
   }
@@ -234,13 +235,13 @@ export class ProductsService {
 
 
     if( linkedTransaction ) {
-      throw new ConflictException("This product can't be deleted because it has purchase history. Disable it instead.")
+      throw new ConflictException("Este producto no se puede eliminar porque tiene compras registradas. Desactivalo en su lugar.")
     }
 
 
     await this.productsRepository$.remove( productToDelete ) ;
 
-    return {message: `Product #${id} has been deleted`}
+    return {message: `El producto #${id} fue eliminado`}
   
   }
 

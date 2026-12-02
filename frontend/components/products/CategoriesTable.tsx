@@ -99,7 +99,7 @@ export default function CategoriesTable ( {categories} : categoriesTablePropsT )
             <section className="flex flex-wrap items-center justify-between gap-3" >
 
                 <p className="text-gray-700" >
-                    Drag the rows to choose the order of the categories in the menus
+                    Arrastrá las filas para elegir el orden de las categorías en los menús
                 </p>
 
                 {hasChanges && (
@@ -111,7 +111,7 @@ export default function CategoriesTable ( {categories} : categoriesTablePropsT )
                             disabled={isSaving}
                             className="rounded bg-gray-200 font-bold py-2 px-4 hover:bg-gray-300 disabled:opacity-50"
                         >
-                            Discard
+                            Descartar
                         </button>
 
                         <button
@@ -120,7 +120,7 @@ export default function CategoriesTable ( {categories} : categoriesTablePropsT )
                             disabled={isSaving}
                             className="rounded bg-lime-400 text-cyan-900 font-bold py-2 px-6 hover:bg-lime-300 disabled:opacity-50"
                         >
-                            {isSaving ? "Saving..." : "Save order"}
+                            {isSaving ? "Guardando..." : "Guardar orden"}
                         </button>
 
                     </menu>
@@ -142,16 +142,16 @@ export default function CategoriesTable ( {categories} : categoriesTablePropsT )
 
                                     <th scope="col" className="w-16 py-3.5 pl-4 pr-3 text-left text-md font-semibold text-gray-900 sm:pl-0" >
 
-                                        Order
+                                        Orden
                                     </th>
 
                                     <th scope="col" className="py-3.5 pl-4 pr-3 text-center text-md font-semibold text-gray-900 sm:pl-0" >
 
-                                        Name
+                                        Nombre
                                     </th>
 
                                     <th scope="col" className="relative w-px whitespace-nowrap py-3.5 pl-3 pr-4 sm:pr-0">
-                                       <span className="sr-only">Actions</span>
+                                       <span className="sr-only">Acciones</span>
                                     </th>
 
                                 </tr>
@@ -186,11 +186,11 @@ export default function CategoriesTable ( {categories} : categoriesTablePropsT )
                                             <menu className="flex justify-end items-center" >
 
                                                 <Link
-                                                    href={`/admin/categories/${category.id}/edit`}
+                                                    href={`/admin/categorias/${category.id}/editar`}
                                                     draggable={false}
                                                     className="text-indigo-700 hover:text-indigo-800 rounded-xl px-3 py-1 bg-green-50 text-lg font-semibold"
                                                 >
-                                                    Edit <span className="sr-only" >{category.name}</span>
+                                                    Editar <span className="sr-only" >{category.name}</span>
                                                 </Link>
 
                                             </menu>

@@ -19,7 +19,7 @@ export default function TransactionDetails () {
                         <div className='relative w-32 h-32'>
                             <Image
                                 src={item.product.images[0]}
-                                alt={`Image for the product ${item.product.name}`}
+                                alt={`Imagen del producto ${item.product.name}`}
                                 className="absolute"
                                 fill
                             />
@@ -30,7 +30,7 @@ export default function TransactionDetails () {
                                 {item.product.name}
                             </h3>
                             <p className="text-lg font-extrabold  text-gray-900">{priceAtTransactionDate_Currency}</p>
-                            <p className="text-lg  text-gray-900">Quantity: {item.quantity}</p>
+                            <p className="text-lg  text-gray-900">Cantidad: {item.quantity}</p>
                         </div>
                     
                     </article>

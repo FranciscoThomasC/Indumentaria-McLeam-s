@@ -17,6 +17,6 @@ export async function activateProduct( productId : productT['id'], accessToken :
     } )
 
 
-    revalidatePath("admin/products")
+    revalidatePath("/admin/productos")
 
 }

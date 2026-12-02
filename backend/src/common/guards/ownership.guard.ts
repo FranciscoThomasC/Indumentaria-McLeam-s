@@ -16,7 +16,7 @@ export class OwnershipGuard implements CanActivate {
 
         const user = request.user ;
 
-        if( !user ) throw new ForbiddenException('The user could not be determined') ;
+        if( !user ) throw new ForbiddenException('No se pudo identificar al usuario') ;
 
         
         const idRequested = request.params.id ;
@@ -28,7 +28,7 @@ export class OwnershipGuard implements CanActivate {
         if( user.sub === idRequested ) return true ;
         
         
-        throw new ForbiddenException('Access denied for this resource')
+        throw new ForbiddenException('Acceso denegado a este recurso')
     
     }
 

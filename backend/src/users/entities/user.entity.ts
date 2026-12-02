@@ -4,44 +4,45 @@ import { Exclude } from "class-transformer"
 import { Transaction } from "src/transactions/entities/transaction.entity"
 import { RoleEnum } from "src/common/types/role.types"
 
-@Entity("users")
+// Nombres de tabla y columnas en español (lo que se ve en la DB); las propiedades y el JSON de la API siguen en inglés
+@Entity("usuarios")
 export class User {
 
     @PrimaryGeneratedColumn("uuid")
     id! : string
 
 
-    @Column( emailUserSchema )
+    @Column( {...emailUserSchema, name: "correo"} )
     email! : string
 
 
-    @Column( passwordUserSchema )
+    @Column( {...passwordUserSchema, name: "contrasena"} )
     @Exclude()
     password! : string
 
 
-    @Column( nameUserSchema )
+    @Column( {...nameUserSchema, name: "nombre"} )
     name! : string
 
 
-    @Column( roleUserSchema )
+    @Column( {...roleUserSchema, name: "rol"} )
     role! : RoleEnum
 
 
-    @Column( celUserSchema )
+    @Column( {...celUserSchema, name: "celular"} )
     cel! : string | null
 
 
-    @Column( hashedRefreshTokenUserSchema )
+    @Column( {...hashedRefreshTokenUserSchema, name: "hash_refresh_token"} )
     @Exclude()
     hashedRefreshToken! : string | null
 
 
-    @CreateDateColumn()
+    @CreateDateColumn( {name: "creado_en"} )
     createdAt! : Date
 
 
-    @UpdateDateColumn()
+    @UpdateDateColumn( {name: "actualizado_en"} )
     updatedAt! : Date
 
 

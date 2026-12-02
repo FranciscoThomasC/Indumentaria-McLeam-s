@@ -30,7 +30,7 @@ export class RolesGuard implements CanActivate {
 
         if( !user ) {
 
-            throw new ForbiddenException('The user could not be determined') ;
+            throw new ForbiddenException('No se pudo identificar al usuario') ;
 
         }
 
@@ -39,7 +39,7 @@ export class RolesGuard implements CanActivate {
 
 
         if(!hashPermission){
-            throw new ForbiddenException('You do not have permission to perform this action')
+            throw new ForbiddenException('No tenés permiso para realizar esta acción')
         }
 
 

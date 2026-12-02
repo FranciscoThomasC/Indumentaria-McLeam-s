@@ -5,7 +5,7 @@ import { IsNotEmpty } from 'class-validator';
 export class UpdateCategoryDto extends PartialType(CreateCategoryDto) {
 
     @IsNotEmpty({
-        message: "The name field can not be empty"
+        message: "El nombre no puede estar vacío"
     })
     name! : string
 

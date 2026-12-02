@@ -12,9 +12,9 @@ export default function StoreContent  ( {children} : childrenProps ) {
 
     const pathname = usePathname() ;
 
-    const isOrdersRoute = pathname === "/account/orders" ;
+    const isOrdersRoute = pathname === "/mi-cuenta/pedidos" ;
 
-    const isAuthRoute = pathname === "/login" || pathname === "/register" || pathname === "/account" ; //  👈 nuevo: login/register no llevan carrito
+    const isAuthRoute = pathname === "/ingresar" || pathname === "/registro" || pathname === "/mi-cuenta" ; //  👈 nuevo: ingresar/registro no llevan carrito
 
 
     if( isAuthRoute ) {

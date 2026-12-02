@@ -74,7 +74,7 @@ export async function updateCategory ( categoryId : categoryT['id'] , accessToke
 
     return {
         errors: [],
-        success: `Category ${response.name} updated successfully`
+        success: `Categoría ${response.name} actualizada`
     }
 
 }

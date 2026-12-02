@@ -13,7 +13,7 @@ class ImageSizeValidator extends FileValidator {
     }
 
     buildErrorMessage() {
-        return `The file suppers the max size of 5MB`
+        return `El archivo supera el tamaño máximo de 5 MB`
     }
 }
 
@@ -29,7 +29,7 @@ class ImageTypeValidator extends FileValidator {
     }
 
     buildErrorMessage() {
-        return `Invalid format. Only jpeg, png or jpg`
+        return `Formato inválido. Solo se aceptan jpeg, png o jpg`
     }
 
 }

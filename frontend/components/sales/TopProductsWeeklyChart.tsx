@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query"
 import { addDays, format, isSameMonth, parseISO, startOfWeek } from "date-fns"
+import { es } from "date-fns/locale"
 import { getTopProductsWeekly } from "@/src/api-transactions"
 import { useAuthStore } from "@/src/store-zustand/store-auth-zustand"
 
@@ -19,8 +20,8 @@ function formatWeekRange ( weekStart : string ) {
     const end = addDays( start, 6 )
 
     return isSameMonth( start, end )
-        ? `${format( start, "MMM d" )} – ${format( end, "d" )}`
-        : `${format( start, "MMM d" )} – ${format( end, "MMM d" )}`
+        ? `${format( start, "d" )} – ${format( end, "d MMM", { locale: es } )}`
+        : `${format( start, "d MMM", { locale: es } )} – ${format( end, "d MMM", { locale: es } )}`
 
 }
 
@@ -34,9 +35,9 @@ export default function TopProductsWeeklyChart () {
         enabled: !!accessToken
     })
 
-    if( isPending ) return <p className="my-5 text-slate-500">Loading chart...</p>
+    if( isPending ) return <p className="my-5 text-slate-500">Cargando gráfico...</p>
 
-    if( isError ) return <p className="my-5 text-red-700">The chart could not be loaded, try reloading the page</p>
+    if( isError ) return <p className="my-5 text-red-700">No se pudo cargar el gráfico. Probá recargar la página.</p>
 
 
     // Un color fijo por producto, en el orden en que aparecen (semana más nueva primero)
@@ -63,10 +64,10 @@ export default function TopProductsWeeklyChart () {
 
         <section className="bg-white rounded-lg shadow-sm p-6 my-5">
 
-            <h2 className="text-xl font-bold text-teal-950">Best-selling product per week</h2>
+            <h2 className="text-xl font-bold text-teal-950">Producto más vendido por semana</h2>
 
             <p className="mt-1 text-sm text-slate-500">
-                Units sold by each week&apos;s top product · last {WEEKS} weeks · approved sales only
+                Unidades vendidas del producto top de cada semana · últimas {WEEKS} semanas · solo ventas aprobadas
             </p>
 
             {legend.length > 1 && (
@@ -82,7 +83,7 @@ export default function TopProductsWeeklyChart () {
 
             {legend.length === 0 ? (
 
-                <p className="mt-6 text-slate-500">No approved sales in the last {WEEKS} weeks yet</p>
+                <p className="mt-6 text-slate-500">Todavía no hay ventas aprobadas en las últimas {WEEKS} semanas</p>
 
             ) : (
 
@@ -98,18 +99,18 @@ export default function TopProductsWeeklyChart () {
 
                             <li
                                 key={week.weekStart}
-                                title={ product ? `${weekRange}: ${product.name}, ${week.units} units sold` : `${weekRange}: no sales` }
+                                title={ product ? `${weekRange}: ${product.name}, ${week.units} unidades vendidas` : `${weekRange}: sin ventas` }
                                 className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-4 rounded-md px-2 py-1.5 hover:bg-slate-50"
                             >
 
                                 <div className="text-sm leading-tight">
                                     <p className="text-slate-700 tabular-nums">{weekRange}</p>
-                                    {week.weekStart === currentWeekStart && <p className="text-xs text-slate-500">This week</p>}
+                                    {week.weekStart === currentWeekStart && <p className="text-xs text-slate-500">Esta semana</p>}
                                 </div>
 
                                 <div>
                                     <p className={`text-sm ${product ? "text-slate-700" : "text-slate-400"}`}>
-                                        {product ? product.name : "No sales"}
+                                        {product ? product.name : "Sin ventas"}
                                     </p>
 
                                     <div className="mt-1 flex h-4 items-center gap-2">
@@ -124,7 +125,7 @@ export default function TopProductsWeeklyChart () {
                                                     }}
                                                 />
                                                 <span className="text-sm font-semibold text-slate-900 tabular-nums">
-                                                    {week.units}<span className="sr-only"> units</span>
+                                                    {week.units}<span className="sr-only"> unidades</span>
                                                 </span>
                                             </>
                                         )}

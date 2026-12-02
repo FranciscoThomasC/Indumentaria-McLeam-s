@@ -1,5 +1,5 @@
 // Mirror de src/users/enums/role.enum.ts
-export type RoleT = "USER" | "ADMIN";
+export type RoleT = "CLIENTE" | "ADMIN" | "MODERADOR";
 
 // Mirror de la entidad User (src/users/entities/user.entity.ts) después del
 // ClassSerializerInterceptor, que te excluye password y hashedRefreshToken

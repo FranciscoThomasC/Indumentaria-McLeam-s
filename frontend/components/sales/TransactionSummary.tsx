@@ -41,12 +41,12 @@ export default function TransactionSummary ( ) {
                 {transaction.cupon && (
                     <aside>
                         <article className="flex justify-between">
-                            <dt>Used Coupon:</dt>
+                            <dt>Cupón usado:</dt>
                             <dd className="text-emerald-900"> {transaction.cupon} </dd>
                         </article>
 
                         <article className="flex justify-between">
-                            <dt>Discount:</dt>
+                            <dt>Descuento:</dt>
                             <dd className="text-emerald-900">-{transactionDiscountCurrency}</dd>
                         </article>
                     </aside>

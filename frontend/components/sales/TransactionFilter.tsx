@@ -52,13 +52,14 @@ export default function TransactionFilter () {
                 <Calendar
                     value={date}
                     onChange={setDate}
+                    locale="es-AR"
                 />
             
             </section>
 
             <section>
                 
-                {isLoading && "Loading..."}
+                {isLoading && "Cargando..."}
 
                 { 
                     data ? 
@@ -70,10 +71,10 @@ export default function TransactionFilter () {
                                 </TransactionProvider>
 
                             ) )
-                            : <p className="text-lg text-center" >No sales for the date yet</p>
+                            : <p className="text-lg text-center" >Todavía no hay ventas en esta fecha</p>
                     : null 
                 }
-                <p className="my-5 text-lg font-bold text-right" > Total of day: 
+                <p className="my-5 text-lg font-bold text-right" > Total del día: 
                     <span> {totalOfTransactionCurrency}</span>
                 </p>
                     
