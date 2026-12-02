@@ -48,22 +48,24 @@ export default async function MainNav () {
 
         <header className="px-10 py-5 bg-gray-700 flex flex-col md:flex-row justify-between" >
 
-            <section className="flex justify-center" >
+            <section className="flex justify-center items-center gap-6" >
                 <Logo/>
+                <h2 className="text-xs font-semibold text-slate-100" >Aquí tu slogan</h2>
             </section>
 
             <nav className="flex flex-col md:flex-row gap-2 items-center mt-5 md:mt-0" >
 
-                {visibleCategories.map( (category) => (
+                {/* La URL es la posición en el menú (1 = la primera), no el id */}
+                {visibleCategories.map( (category, index) => (
 
-                    <Link key={category.id} href={ `/${category.id}` } className="text-slate-100 hover:text-green-400 font-bold p-2">
+                    <Link key={category.id} href={ `/${index + 1}` } className="text-slate-100 hover:text-green-400 font-bold p-2">
                         {category.name}
                     </Link>
 
                 ) )}
 
                 {overflowCategories.length > 0 && (
-                    <CategoriesOverflowMenu categories={overflowCategories} />
+                    <CategoriesOverflowMenu categories={overflowCategories} firstPosition={VISIBLE_CATEGORIES_COUNT + 1} />
                 )}
 
                 <AuthNavButton/>

@@ -10,9 +10,10 @@ import { categoryT } from "@/src/schema"
 
 type categoriesOverflowMenuPropsT = {
     categories : categoryT[]
+    firstPosition : number      // posición en el menú de la primera categoría del desplegable, que va en la URL
 }
 
-export default function CategoriesOverflowMenu ( {categories} : categoriesOverflowMenuPropsT ) {
+export default function CategoriesOverflowMenu ( {categories, firstPosition} : categoriesOverflowMenuPropsT ) {
 
     const [ anchorEl, setAnchorEl ] = useState<null | HTMLElement>(null)
 
@@ -60,12 +61,12 @@ export default function CategoriesOverflowMenu ( {categories} : categoriesOverfl
                     }
                 }}
             >
-                {categories.map( (category) => (
+                {categories.map( (category, index) => (
                     <MenuItem
                         key={category.id}
                         onClick={handleClose}
                         component={Link}
-                        href={`/${category.id}`}
+                        href={`/${firstPosition + index}`}
                         sx={{
                             color: "#F1F5F9", // tailwind text-slate-100
                             fontWeight: 700, // tailwind font-bold
