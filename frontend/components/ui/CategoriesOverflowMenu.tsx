@@ -6,14 +6,13 @@ import IconButton from "@mui/material/IconButton"
 import Menu from "@mui/material/Menu"
 import MenuItem from "@mui/material/MenuItem"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
-import { categoryT } from "@/src/schema"
+import type { storeCategoryT } from "@/src/categories"
 
 type categoriesOverflowMenuPropsT = {
-    categories : categoryT[]
-    firstPosition : number      // posición en el menú de la primera categoría del desplegable, que va en la URL
+    categories : storeCategoryT[]
 }
 
-export default function CategoriesOverflowMenu ( {categories, firstPosition} : categoriesOverflowMenuPropsT ) {
+export default function CategoriesOverflowMenu ( {categories} : categoriesOverflowMenuPropsT ) {
 
     const [ anchorEl, setAnchorEl ] = useState<null | HTMLElement>(null)
 
@@ -61,12 +60,12 @@ export default function CategoriesOverflowMenu ( {categories, firstPosition} : c
                     }
                 }}
             >
-                {categories.map( (category, index) => (
+                {categories.map( (category) => (
                     <MenuItem
                         key={category.id}
                         onClick={handleClose}
                         component={Link}
-                        href={`/${firstPosition + index}`}
+                        href={`/${category.slug}`}
                         sx={{
                             color: "#F1F5F9", // tailwind text-slate-100
                             fontWeight: 700, // tailwind font-bold

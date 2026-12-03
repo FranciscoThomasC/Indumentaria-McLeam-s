@@ -1,44 +1,34 @@
-import { CategoriesResponseSchema } from "@/src/schema";
 import Logo from "./ui/Logo";
 import Link from "next/link";
-//import { redirect } from "next/dist/server/api-utils";
-import { redirect } from "next/navigation"
 import AuthNavButton from "./ui/AuthNavButton";
 import CategoriesOverflowMenu from "./ui/CategoriesOverflowMenu";
+import { getStoreCategories } from "@/src/categories";
 
 const VISIBLE_CATEGORIES_COUNT = 5 as const ;
 
-const getCategories = async () => {
+// Conectores que van en minúscula, salvo al principio del nombre
+const LOWERCASE_WORDS = new Set( ["y", "e", "o", "u", "de", "del", "la", "las", "el", "los", "con", "para"] ) ;
 
-    const url = `${process.env.API_URL}/categories`
+function formatCategoryName ( name : string ) {
 
-    const response = await fetch(url) ;
-
-
-    if( !response.ok ) redirect('/1') ;
-    
-
-    const data = await response.json() ;
-
-
-    const categories = CategoriesResponseSchema.parse(data).map( (category) => {
-        return {
-            ...category,
-            name: category.name
-                                .split( " " )
-                                .map( (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() )
-                                .join( " " )
-        }
-    } ) ;
-
-
-    return categories
+    return name
+            .split( " " )
+            .map( (word, index) => {
+                const lower = word.toLowerCase() ;
+                if( index > 0 && LOWERCASE_WORDS.has( lower ) ) return lower ;
+                return lower.charAt(0).toUpperCase() + lower.slice(1) ;
+            } )
+            .join( " " )
 
 }
 
 export default async function MainNav () {
 
-    const categories = await getCategories()
+    // El nombre se formatea solo para mostrarlo; el slug de la URL ya sale del nombre original
+    const categories = ( await getStoreCategories() ).map( (category) => ({
+        ...category,
+        name: formatCategoryName( category.name )
+    }) )
 
     const visibleCategories = categories.slice(0, VISIBLE_CATEGORIES_COUNT)
 
@@ -55,17 +45,16 @@ export default async function MainNav () {
 
             <nav className="flex flex-col md:flex-row gap-2 items-center mt-5 md:mt-0" >
 
-                {/* La URL es la posición en el menú (1 = la primera), no el id */}
-                {visibleCategories.map( (category, index) => (
+                {visibleCategories.map( (category) => (
 
-                    <Link key={category.id} href={ `/${index + 1}` } className="text-slate-100 hover:text-green-400 font-bold p-2">
+                    <Link key={category.id} href={ `/${category.slug}` } className="text-slate-100 hover:text-green-400 font-bold p-2">
                         {category.name}
                     </Link>
 
                 ) )}
 
                 {overflowCategories.length > 0 && (
-                    <CategoriesOverflowMenu categories={overflowCategories} firstPosition={VISIBLE_CATEGORIES_COUNT + 1} />
+                    <CategoriesOverflowMenu categories={overflowCategories} />
                 )}
 
                 <AuthNavButton/>

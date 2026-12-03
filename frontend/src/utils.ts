@@ -32,3 +32,16 @@ export function getImagePath ( imageUrl : string ) {
 
 
 export const isAvailableByStock = (inventory : number) => inventory > 0 ;
+
+
+// "Chombas y remeras" -> "chombas-y-remeras", "Cárdigans" -> "cardigans"
+export function slugify ( text : string ) {
+
+    return text
+            .normalize( "NFD" )
+            .replace( /[̀-ͯ]/g, "" )   // saca tildes y la virgulilla de la ñ
+            .toLowerCase()
+            .replace( /[^a-z0-9]+/g, "-" )        // espacios y símbolos pasan a guion
+            .replace( /^-+|-+$/g, "" )            // sin guiones al principio ni al final
+
+}
