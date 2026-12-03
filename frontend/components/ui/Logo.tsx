@@ -1,7 +1,20 @@
-// Logo de la bolsa del local (cruz de San Andrés con el círculo), redibujado en SVG para que se vea nítido a cualquier tamaño
-export default function Logo() {
+import { useId } from "react"
 
-    return (
+
+type logoPropsT = {
+    asHeading? : boolean    // en el menú es el título de la página (h1); en el pie va sin título
+
+}
+
+// Logo de la bolsa del local (cruz de San Andrés con el círculo), redibujado en SVG para que se vea nítido a cualquier tamaño
+export default function Logo( {asHeading = true} : logoPropsT ) {
+
+
+        // id único por cada logo de la página (menú y pie), para que sus clipPath no se pisen
+    const clipId = `mcleams-logo-clip-${ useId().replace( /[^\w-]/g, "" ) }` ;
+
+
+    const svg = (
         <h1>
             <svg
                 viewBox="0 0 240 200"
@@ -34,5 +47,8 @@ export default function Logo() {
             </svg>
         </h1>
     )
+
+
+    return asHeading ? <h1>{svg}</h1> : svg
 
 }
