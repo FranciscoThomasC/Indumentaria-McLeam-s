@@ -15,7 +15,6 @@ export default function Logo( {asHeading = true} : logoPropsT ) {
 
 
     const svg = (
-        <h1>
             <svg
                 viewBox="0 0 240 200"
                 className="h-12 w-auto"     // la mitad del alto que tenía el título de texto
@@ -23,12 +22,12 @@ export default function Logo( {asHeading = true} : logoPropsT ) {
                 aria-label="Mac Leam's Sweaters"
             >
                 <defs>
-                    <clipPath id="mcleams-logo-clip">
+                    <clipPath id={clipId}>
                         <rect width="240" height="200" rx="10" />
                     </clipPath>
                 </defs>
 
-                <g clipPath="url(#mcleams-logo-clip)">
+                <g clipPath={`url(#${clipId})`}>
 
                     <rect width="240" height="200" fill="#24285f" />
 
@@ -45,7 +44,6 @@ export default function Logo( {asHeading = true} : logoPropsT ) {
 
                 </g>
             </svg>
-        </h1>
     )
 
 
