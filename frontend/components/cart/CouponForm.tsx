@@ -27,7 +27,7 @@ export default function CouponForm () {
         try {
             await applyCoupon( couponName )
         } catch (error) {
-            toast.error((error as string) + "\n Invalid Coupon!")
+            toast.error((error as string) + "\n ¡Cupón inválido!")
         }
         
 
@@ -37,7 +37,7 @@ export default function CouponForm () {
 
         <main>
 
-            <p className="py-5 font-bold border-t border-gray-300" >Redeem Coupon</p>
+            <p className="py-5 font-bold border-t border-gray-300" >Canjear cupón</p>
 
             <form 
                 className="flex"
@@ -47,7 +47,7 @@ export default function CouponForm () {
                 <input 
                     type="text" 
                     className="p-2 bg-white border-gray-300 w-full"
-                    placeholder="Ingresa un cupón"
+                    placeholder="Ingresá un cupón"
                     name="coupon_name"
                 />
 

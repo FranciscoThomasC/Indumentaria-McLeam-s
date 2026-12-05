@@ -2,7 +2,7 @@ import { IsNotEmpty } from "class-validator";
 
 export class ApplyCuponDto {
 
-    @IsNotEmpty( {message: "The cupon name is required"} )
+    @IsNotEmpty( {message: "El nombre del cupón es obligatorio"} )
     cupon_name! : string
 
 }

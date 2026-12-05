@@ -38,7 +38,7 @@ export default function EditProductForm ( {children} : childrenProps ) {
 
             toast.success( state.success ) ;
 
-            theRouter.push( "/admin/products" )
+            theRouter.push( "/admin/productos" )
         }
 
     }, [state, theRouter] )
@@ -52,7 +52,7 @@ export default function EditProductForm ( {children} : childrenProps ) {
             <input 
                 type="submit"
                 className="rounded bg-lime-400 font-bold py-2 w-full cursor-pointer"
-                value="Edit Product"
+                value="Guardar producto"
             />
 
         </form>

@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:16
-    container_name: clothes_eccom_postgres
+    container_name: mcleams_postgres
     restart: unless-stopped
 
     environment:
@@ -21,7 +21,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
 
-    container_name: clothes_eccom_appi
+    container_name: mcleams_api
     restart: unless-stopped
 
     environment:
@@ -48,7 +48,7 @@ services:
 #    context: ./frontend
 #    dockerfile: Dockerfile
 
-#  container_name: clothes_eccom_frontend
+#  container_name: mcleams_frontend
 #  restart: unless-stopped
 
 #  environment:
@@ -63,4 +63,4 @@ services:
 
 volumes:
   pgdata:
-    name: clothes_eccom_pgdata
+    name: mcleams_pgdata

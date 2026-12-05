@@ -2,18 +2,18 @@ import { IsDateString, IsInt, IsNotEmpty, Max, Min } from "class-validator";
 
 export class CreateCuponDto {
 
-    @IsNotEmpty( {message: "Cupon name is required"} )
+    @IsNotEmpty( {message: "El nombre del cupón es obligatorio"} )
     name! : string
 
-    @IsNotEmpty( {message: "Descount porcentage is required"} )
-    @IsInt( {message: "Descount porcentage has to be between 1 and 100"} )
-    @Max( 100, {message: "The max of descount porcentage is 100"} )
-    @Min( 1, {message: "The min of descount porcentage is 1"} )
+    @IsNotEmpty( {message: "El porcentaje de descuento es obligatorio"} )
+    @IsInt( {message: "El porcentaje de descuento debe estar entre 1 y 100"} )
+    @Max( 100, {message: "El porcentaje de descuento máximo es 100"} )
+    @Min( 1, {message: "El porcentaje de descuento mínimo es 1"} )
     porcentage! : number
 
 
-    @IsNotEmpty( {message: "The date is required" } )
-    @IsDateString( {}, {message: "Invalid date"} )
+    @IsNotEmpty( {message: "La fecha es obligatoria" } )
+    @IsDateString( {}, {message: "Fecha inválida"} )
     expirationDate! : Date
 
 }

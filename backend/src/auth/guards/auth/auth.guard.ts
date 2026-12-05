@@ -35,7 +35,7 @@ export class AuthGuard implements CanActivate {
 
         const token = this.extractTokenFromHeader(request)
 
-        if( !token ) throw new UnauthorizedException('Access Token is required') ;
+        if( !token ) throw new UnauthorizedException('Se requiere el token de acceso') ;
 
         
         try{
@@ -50,7 +50,7 @@ export class AuthGuard implements CanActivate {
 
         }
         catch {
-            throw new UnauthorizedException('Invalid or expired Token')
+            throw new UnauthorizedException('Token inválido o vencido')
         }
 
 

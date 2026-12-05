@@ -113,4 +113,4 @@ Se generó el CRUD base (`create`, `findAll`, `findOne`, `update`, `remove`) sig
 - [ ] Implementar la lógica real de `UsersService` (hashear `password` con `bcrypt` antes de guardar, chequear `email` duplicado, etc.).
 - [ ] Corregir `UsersController`: `findOne`, `update` y `remove` todavía hacen `+id` (lo convierten a `number`), pero el `id` de la entidad es `uuid` (`string`) — hay que sacar esa conversión.
 - [ ] Módulo de `Auth`: login, emisión de JWT, y uso de `hashedRefreshToken` (ya está en la entidad, pensado para esto) para el flujo de refresh token.
-- [ ] Guard de roles (`RolesGuard` + decorador `@Roles()`) para diferenciar rutas de `ADMIN` (ej. `/admin/products`, `/admin/sales`) de rutas de `USER`.
+- [ ] Guard de roles (`RolesGuard` + decorador `@Roles()`) para diferenciar rutas de `ADMIN` (ej. `/admin/productos`, `/admin/ventas`) de rutas de `CLIENTE`.

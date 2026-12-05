@@ -31,10 +31,10 @@ export default function ProductActionMenu ( {productId, productName, canDelete, 
         <main className={`${inter.className} flex flex-col gap-4 justify-center items-start `}>
 
             <Link
-                href={`/admin/products/${productId}/edit`}
+                href={`/admin/productos/${productId}/editar`}
                 className="text-indigo-700 hover:text-indigo-800 rounded-xl p-2 mb-2 bg-green-50 text-lg font-semibold"
             >
-                Edit <span className="sr-only">{productName}</span>
+                Editar <span className="sr-only">{productName}</span>
             </Link>
 
             <DeactivateProductForm productId={productId} accessToken={accessToken} isActive={isActive} />

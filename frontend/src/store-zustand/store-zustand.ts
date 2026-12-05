@@ -148,7 +148,7 @@ export const useStore = create<storeT>()( devtools( ( set, get ) => {
             const data = await request.json() ;
             
             if( !request.ok ) {
-                throw new Error( "Invalid Coupon" )
+                throw new Error( "Cupón inválido" )
             }
 
 

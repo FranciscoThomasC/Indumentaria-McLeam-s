@@ -3,34 +3,34 @@ import { ArrayMaxSize, IsArray, IsInt, IsNotEmpty, IsNumber, IsOptional, IsStrin
 
 export class CreateProductDto {
 
-    @IsNotEmpty( {message: "The product name is required"} )
-    @IsString( {message: "The value is not valid"} )
+    @IsNotEmpty( {message: "El nombre del producto es obligatorio"} )
+    @IsString( {message: "El valor no es válido"} )
     name! : string ;
 
-    @IsNotEmpty( {message: "The price is required"} )
-    @IsNumber({maxDecimalPlaces: 2}, {message: "The price is not valid"})
+    @IsNotEmpty( {message: "El precio es obligatorio"} )
+    @IsNumber({maxDecimalPlaces: 2}, {message: "El precio no es válido"})
     @Type( () => Number )
     price! : number ;
 
-    @IsNotEmpty( {message: "The product stock inventory is required"} )
-    @IsNumber( {maxDecimalPlaces: 0}, {message: "The stock inventory is not valid"} )
+    @IsNotEmpty( {message: "El stock del producto es obligatorio"} )
+    @IsNumber( {maxDecimalPlaces: 0}, {message: "El stock no es válido"} )
     @Type( () => Number )
     inventory! : number;
 
-    @IsNotEmpty( {message: "The category is required"} )
-    @IsInt( {message: "The category is invalid"} )
+    @IsNotEmpty( {message: "La categoría es obligatoria"} )
+    @IsInt( {message: "La categoría no es válida"} )
     @Type( () => Number )
     categoryId! : number ;
 
     @IsOptional()
-    @IsArray( {message: "Images must be an array"} )
-    @ArrayMaxSize( 3, {message: "You can upload up to 3 images"} )
-    @IsString( {each: true, message: "Each image must be a valid URL"} )
+    @IsArray( {message: "Las imágenes deben ser una lista"} )
+    @ArrayMaxSize( 3, {message: "Podés subir hasta 3 imágenes"} )
+    @IsString( {each: true, message: "Cada imagen debe ser una URL válida"} )
     images? : string[]
 
     @IsOptional()
-    @IsString( {message: "The description is not valid"} )
-    @MaxLength( 90, {message: "The description can't exceed 500 characters"} )
+    @IsString( {message: "La descripción no es válida"} )
+    @MaxLength( 90, {message: "La descripción no puede superar los 90 caracteres"} )
     description? : string
 
 }

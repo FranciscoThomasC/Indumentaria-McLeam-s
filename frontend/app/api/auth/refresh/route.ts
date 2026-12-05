@@ -6,7 +6,7 @@ export async function POST(request: NextRequest) {
     const refreshToken = request.cookies.get("refresh_token")?.value;
 
     if (!refreshToken) {
-        return NextResponse.json({ message: "No active session" }, { status: 401 });
+        return NextResponse.json({ message: "No hay una sesión activa" }, { status: 401 });
     }
 
     const response = await fetch(`${process.env.API_URL}/auth/refresh`, {

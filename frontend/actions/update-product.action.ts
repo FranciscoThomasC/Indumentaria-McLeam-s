@@ -70,7 +70,7 @@ export async function updateProduct ( productId : productT['id'], accessToken : 
 
     return {
         errors: [] ,
-        success: "Product updated correctly"
+        success: "Producto actualizado"
     }
 
 }

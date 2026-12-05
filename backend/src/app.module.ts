@@ -22,7 +22,9 @@ import { PaymentsController } from './payments/payments.controller';
   imports: [
 
     ThrottlerModule.forRoot(
-      [
+      {
+      errorMessage: 'Demasiadas solicitudes. Esperá un momento y volvé a intentar.',
+      throttlers: [
         {
           name: 'long',
           ttl: 120000,
@@ -34,6 +36,7 @@ import { PaymentsController } from './payments/payments.controller';
           limit: 200   // 100 requests por minuto, generoso para navegación normal
         }
       ]
+      }
     ) ,
     
     ConfigModule.forRoot({

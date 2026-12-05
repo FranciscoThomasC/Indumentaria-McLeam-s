@@ -18,6 +18,6 @@ export async function deleteProduct( productId : number, accessToken : string | 
          
     await request.json() ;
 
-    revalidatePath("admin/products")
+    revalidatePath("/admin/productos")
 
 }

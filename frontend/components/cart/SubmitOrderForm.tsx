@@ -71,7 +71,7 @@ export default function SubmitOrderForm () {
                     mt-5 w-full bg-indigo-500 hover:bg-indigo-600 text-yellow-100 uppercase
                     font-bold p-3
                 "
-                value={ isAuthenticated  ?  "Confirm purchase"  :  "Login or Sign in to buy"}
+                value={ isAuthenticated  ?  "Confirmar compra"  :  "Ingresá o registrate para comprar"}
             />
 
         </form>

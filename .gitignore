@@ -2,3 +2,4 @@
 backend/.env
 backup.sql
 supabase_before_migration_backup.sql
+backend/seeds/catalogo-ejemplo.sql

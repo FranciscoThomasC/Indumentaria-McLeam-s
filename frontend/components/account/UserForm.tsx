@@ -16,7 +16,7 @@ export default function UserForm () {
                     htmlFor="name"
                     className="block text-stone-800 font-semibold"
                 >
-                    Name
+                    Nombre
                 </label>
 
                 <input
@@ -54,14 +54,14 @@ export default function UserForm () {
                     htmlFor="password"
                     className="block text-stone-800 font-semibold"
                 >
-                    New Password
+                    Nueva contraseña
                 </label>
 
                 <input
                     id="password"
                     type="password"
                     name="password"
-                    placeholder="Leave blank to keep your current password"
+                    placeholder="Dejalo vacío para mantener tu contraseña actual"
                     className="border border-gray-300 w-full p-2"
                 />
 

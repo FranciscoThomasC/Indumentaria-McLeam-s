@@ -15,7 +15,7 @@ export async function uploadImage ( formData : FormData, accessToken : string | 
     } ) ;
 
 
-    if( !request.ok ) throw new Error("Can't upload the images")
+    if( !request.ok ) throw new Error("No se pudieron subir las imágenes")
 
 
     const images : string[] = await request.json() ;

@@ -40,12 +40,12 @@ export class AuthService {
 
     const user = await this.usersService.findByEmailWithPassword( loginDto.email ) ;
 
-    if( !user ) throw new UnauthorizedException('Invalid credentials') ;
+    if( !user ) throw new UnauthorizedException('Credenciales inválidas') ;
 
 
     const passwordChecking = await checkTheRespectiveKey( loginDto.password, user.password ); 
 
-    if( !passwordChecking ) throw new UnauthorizedException('Invalid credentials') ;
+    if( !passwordChecking ) throw new UnauthorizedException('Credenciales inválidas') ;
 
 
     const tokens = await this.generateTokens( user.id, user.email, user.role ) ;
@@ -63,7 +63,7 @@ export class AuthService {
 
     const user = await this.usersService.findByIdWithRefreshToken(userId) ;
 
-    if( !user?.hashedRefreshToken ) throw new ForbiddenException('Access denied') ;
+    if( !user?.hashedRefreshToken ) throw new ForbiddenException('Acceso denegado') ;
 
 
     const coincide = await checkTheRespectiveKey( this.resume(refreshToken), user.hashedRefreshToken )
@@ -72,7 +72,7 @@ export class AuthService {
 
       await this.usersService.updateRefreshToken( user.id, null ) ;
 
-      throw new ForbiddenException( 'Access denied' )
+      throw new ForbiddenException( 'Acceso denegado' )
 
     }
 

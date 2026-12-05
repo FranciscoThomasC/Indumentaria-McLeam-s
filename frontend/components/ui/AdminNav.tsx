@@ -15,23 +15,23 @@ export default function AdminNav () {
 
                 <Link
                     className="rounded text-white font-bold py-2 px-4 bg-gray-600/65 transition-all duration-300 hover:bg-gray-500/35 hover:shadow-inner"
-                    href={'/admin/products'}
+                    href={'/admin/productos?pagina=1'}
                 >
-                    Products
+                    Productos
                 </Link>
 
                 <Link
                     className="rounded text-white font-bold py-2 px-4 bg-gray-600/65 transition-all duration-300 hover:bg-gray-500/35 hover:shadow-inner"
-                    href={'/admin/sales'}
+                    href={'/admin/ventas'}
                 >
-                    Sales
+                    Ventas
                 </Link>
 
                 <Link
                     className="rounded bg-green-400 text-slate-800 font-bold py-2 px-8 transition-all duration-300 hover:bg-green-300/90"
                     href={'/'}
                 >
-                    Shop Main
+                    Ir a la tienda
                 </Link>
 
             </section>

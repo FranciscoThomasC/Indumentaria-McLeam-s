@@ -27,20 +27,20 @@ export default function ProductsTable( {products} : productsTablePropsT ) {
                             <thead>
                                 <tr>
                                 <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-md font-semibold text-gray-900 sm:pl-0">
-                                    Image
+                                    Imagen
                                 </th>
 
                                 <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-md font-semibold text-gray-900 sm:pl-0">
-                                    Product
+                                    Producto
                                 </th>
                                 <th scope="col" className="px-3 py-3.5 text-left text-md font-semibold text-gray-900">
-                                    Price
+                                    Precio
                                 </th>
                                 <th scope="col" className="w-px whitespace-nowrap px-3 py-3.5 text-left text-md font-semibold text-gray-900">
-                                    Stock Inventory
+                                    Stock
                                 </th>
                                 <th scope="col" className="relative w-px whitespace-nowrap py-3.5 pl-3 pr-4 sm:pr-0">
-                                    <span className="sr-only">Actions</span>
+                                    <span className="sr-only">Acciones</span>
                                 </th>
                                 </tr>
                             </thead>
@@ -52,7 +52,7 @@ export default function ProductsTable( {products} : productsTablePropsT ) {
 
                                             <Image
                                                 src={product.images[0]}
-                                                alt={`Image for the product ${product.name}`}
+                                                alt={`Imagen del producto ${product.name}`}
                                                 width={120}
                                                 height={120}
                                                 priority
@@ -60,7 +60,7 @@ export default function ProductsTable( {products} : productsTablePropsT ) {
 
                                             {
                                                 !product.isActive &&
-                                                    ( <p className="mt-1 rounded-lg px-2 py-0.5 text-amber-700 bg-amber-50 text-xs font-semibold text-center">Disabled</p> )
+                                                    ( <p className="mt-1 rounded-lg px-2 py-0.5 text-amber-700 bg-amber-50 text-xs font-semibold text-center">Desactivado</p> )
                                             }
 
                                         </td>
@@ -77,7 +77,7 @@ export default function ProductsTable( {products} : productsTablePropsT ) {
                                             {
                                                 isAvailableByStock( product.inventory )
                                                     ? ( <p className="font-semibold text-center" >{product.inventory}</p>)  
-                                                    : <p className={outStockStylingClass} >Out of stock</p> }
+                                                    : <p className={outStockStylingClass} >Sin stock</p> }
                                             
                                         </td>
 

@@ -41,7 +41,7 @@ export class UsersService {
 
       let errors : string[] = [] ;
 
-      errors.push( `User with email "${createUserDto.email}" is already login` ) ;
+      errors.push( `Ya existe un usuario con el email "${createUserDto.email}"` ) ;
 
       throw new ConflictException( errors )
 
@@ -92,7 +92,7 @@ export class UsersService {
       }
     )
 
-    if( !user ) throw new NotFoundException('User not founded') ;
+    if( !user ) throw new NotFoundException('El usuario no existe') ;
 
 
     return user
@@ -150,7 +150,7 @@ export class UsersService {
 
     if( !isSelf && !isAdmin ) {
 
-      throw new ForbiddenException('Only can edit your own profile')
+      throw new ForbiddenException('Solo podés editar tu propio perfil')
 
     }
 
@@ -168,7 +168,7 @@ export class UsersService {
       )
 
 
-      if( inUsing && inUsing.id !== id ) throw new ConflictException( 'Already exist an user with that email' ) ;
+      if( inUsing && inUsing.id !== id ) throw new ConflictException( 'Ya existe un usuario con ese email' ) ;
       
     }
 
@@ -203,7 +203,7 @@ export class UsersService {
 
     await this.userRepository$.remove( userToDelete ) ;
 
-    return {message: `User #${id} has been deleted`}
+    return {message: `El usuario #${id} fue eliminado`}
 
   }
 

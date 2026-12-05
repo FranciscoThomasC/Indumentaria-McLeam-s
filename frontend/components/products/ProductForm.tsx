@@ -33,13 +33,13 @@ export default async function ProductForm( {product} : productFormPropsT ) {
                     htmlFor="name"
                     className="block text-stone-800 font-semibold"
                 >
-                    Name of Product
+                    Nombre del producto
                 </label>
 
                 <input
                     id="name"
                     type="text"
-                    placeholder="Nombre Producto"
+                    placeholder="Nombre del producto"
                     className="border border-gray-300 w-full p-2"
                     name="name"
                     defaultValue={product?.name}
@@ -53,13 +53,13 @@ export default async function ProductForm( {product} : productFormPropsT ) {
                     htmlFor="price"
                     className="block text-stone-800 font-semibold"
                 >
-                    Price
+                    Precio
                 </label>
 
                 <input
                     id="price"
                     type="number"
-                    placeholder="Precio Producto"
+                    placeholder="Precio del producto"
                     className="border border-gray-300 w-full p-2"
                     name="price"
                     min={0}
@@ -73,13 +73,13 @@ export default async function ProductForm( {product} : productFormPropsT ) {
                     htmlFor="inventory"
                     className="block text-stone-800 font-semibold"
                 >
-                    Stock inventory
+                    Stock
                 </label>
 
                 <input
                     id="inventory"
                     type="number"
-                    placeholder="Cantidad Disponible"
+                    placeholder="Cantidad disponible"
                     className="border border-gray-300 w-full p-2"
                     name="inventory"
                     min={0}
@@ -93,7 +93,7 @@ export default async function ProductForm( {product} : productFormPropsT ) {
                     htmlFor="categoryId"
                     className="block text-stone-800 font-semibold"
                 >
-                    Category
+                    Categoría
                 </label>
 
                 <select
@@ -102,7 +102,7 @@ export default async function ProductForm( {product} : productFormPropsT ) {
                     name="categoryId"
                     defaultValue={product?.categoryId}
                 >
-                <option value="">Select Category</option>
+                <option value="">Elegí una categoría</option>
                 
                 {
                     categories.map( (category) => (
@@ -124,7 +124,7 @@ export default async function ProductForm( {product} : productFormPropsT ) {
                     htmlFor="description"
                     className="block text-stone-800 font-semibold"
                 >
-                    Description (optional)
+                    Descripción (opcional)
                 </label>
 
                 <textarea

@@ -85,7 +85,7 @@ export const OrderSchema = z.object({
 
     total: z.number() ,
     cupon: z.string().optional(),
-    contents: z.array( OrderContentSchema ).min( 1, {message: "The cart can not be empty"} ) 
+    contents: z.array( OrderContentSchema ).min( 1, {message: "El carrito no puede estar vacío"} ) 
 
 })
 
@@ -130,7 +130,7 @@ export const TransactionResponseSchema = z.object({
     cupon: z.string().nullable().optional() ,
     contents: z.array( ContentsSchemas ) ,
     
-        status: z.enum(["PENDING", "APPROVED", "REJECTED", "CANCELLED"]),
+        status: z.enum(["PENDIENTE", "APROBADA", "RECHAZADA", "CANCELADA"]),
 
 
 })

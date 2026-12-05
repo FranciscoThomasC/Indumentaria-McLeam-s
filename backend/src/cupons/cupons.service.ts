@@ -28,7 +28,7 @@ export class CuponsService {
 
     const cupon = await this.cuponRepository$.findOneBy( {id} )
     
-    if( !cupon ) throw new NotFoundException( `The cupon #${id} doesn't exist` )
+    if( !cupon ) throw new NotFoundException( `El cupón #${id} no existe` )
 
     return cupon
   
@@ -50,7 +50,7 @@ export class CuponsService {
 
     await this.cuponRepository$.remove( cupon )
 
-    return `Cupon #${id} deleted`
+    return `Cupón #${id} eliminado`
 
   }
 
@@ -60,7 +60,7 @@ export class CuponsService {
     const cupon = await this.cuponRepository$.findOneBy( {name: cuponName} ) ;
 
 
-    if( !cupon ) throw new NotFoundException( `The cupon doesn't exist` ) ;
+    if( !cupon ) throw new NotFoundException( `El cupón no existe` ) ;
 
 
     const currentDate = new Date() 
@@ -70,12 +70,12 @@ export class CuponsService {
 
     if( isAfter( currentDate, expirationDate ) ) {
 
-      throw new UnprocessableEntityException( 'Cupon already expired' )
+      throw new UnprocessableEntityException( 'El cupón está vencido' )
 
     }
 
     return {
-      message: "Valid cupon",
+      message: "Cupón válido",
       cupon: cupon
     }
 

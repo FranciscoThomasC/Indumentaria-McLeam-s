@@ -4,7 +4,7 @@ export async function GET( request : NextRequest ) {
 
     const authHeader = request.headers.get("authorization") ;
 
-    if( !authHeader ) return NextResponse.json( {message: "No token provided"}, {status: 401} ) ;
+    if( !authHeader ) return NextResponse.json( {message: "No se envió el token"}, {status: 401} ) ;
 
 
     const transactionDate = request.nextUrl.searchParams.get( "transactionDate" ) ;

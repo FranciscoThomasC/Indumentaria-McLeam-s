@@ -24,7 +24,7 @@ export class RefreshTokenGuard implements CanActivate {
     const [ type, token ] = request.headers.authorization?.split(' ') ?? [] ;
 
 
-    if( type !== 'Bearer' || !token ) throw new UnauthorizedException('Refresh Token is required') ;
+    if( type !== 'Bearer' || !token ) throw new UnauthorizedException('Se requiere el refresh token') ;
 
     
     try{
@@ -41,7 +41,7 @@ export class RefreshTokenGuard implements CanActivate {
 
     }
     catch{
-      throw new UnauthorizedException('Refresh token invalid or expired')
+      throw new UnauthorizedException('Refresh token inválido o vencido')
     }
       
 

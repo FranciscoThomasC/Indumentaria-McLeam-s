@@ -75,7 +75,7 @@ export class TransactionsService {
 
         if( !productToBuy ) {
   
-          this.errors.push( `The input product #${contents.productId} doen't exist` ) ;
+          this.errors.push( `El producto #${contents.productId} no existe` ) ;
   
           throw new NotFoundException( this.errors ) ;
         }
@@ -83,7 +83,7 @@ export class TransactionsService {
         
         if( contents.quantity > productToBuy.inventory ) {
 
-          this.errors.push( `The article ${productToBuy.name} exceeds in quantity the available in stock` )
+          this.errors.push( `La cantidad de ${productToBuy.name} supera el stock disponible` )
 
           throw new BadRequestException( this.errors ) ;
         } 
@@ -133,7 +133,7 @@ export class TransactionsService {
     if( transactionDate ) {
       const formattedDate : Date = parseISO(  transactionDate) ;
 
-      if( !isValid(formattedDate) ) throw new BadRequestException( "Invalid date" ) ;
+      if( !isValid(formattedDate) ) throw new BadRequestException( "Fecha inválida" ) ;
 
       const startOfTheDay = startOfDay( formattedDate )
 
@@ -162,7 +162,7 @@ export class TransactionsService {
       }
     )
 
-    if( !transaction ) throw new NotFoundException( `Transaction #${id} not founded`) ;
+    if( !transaction ) throw new NotFoundException( `La transacción #${id} no existe`) ;
 
 
     const isOwner = transaction.userId === requester.sub ;
@@ -171,7 +171,7 @@ export class TransactionsService {
     const isAdmin = requester.role === RoleEnum.ADMIN ;
 
 
-    if( !isOwner && !isAdmin ) throw new ForbiddenException( 'Access denied for this transaction' ) ;
+    if( !isOwner && !isAdmin ) throw new ForbiddenException( 'Acceso denegado a esta transacción' ) ;
 
 
     return transaction ;
@@ -195,7 +195,7 @@ export class TransactionsService {
 
           if( !product ) {
             
-            this.errors.push( `Product #${content.product.id} no longer exists` ) ;
+            this.errors.push( `El producto #${content.product.id} ya no existe` ) ;
             
             throw new NotFoundException( this.errors ) ;
 
@@ -218,14 +218,14 @@ export class TransactionsService {
 
           if( !product ) {
 
-            this.errors.push( `Product #${contentDto.productId} doesn't exist` );
+            this.errors.push( `El producto #${contentDto.productId} no existe` );
             throw new NotFoundException( this.errors )
 
           }
 
           if( contentDto.quantity > product.inventory ) {
 
-            this.errors.push( `${product.name} exceeds available stock` ) ;
+            this.errors.push( `${product.name} supera el stock disponible` ) ;
 
             throw new BadRequestException( this.errors )
 
@@ -266,7 +266,7 @@ export class TransactionsService {
       await entityManager.save( transactionToUpdate ) ;
     } )
 
-    return `Transaction #${id} updated successfully` ;
+    return `Transacción #${id} actualizada` ;
 
   }
 
@@ -281,7 +281,7 @@ export class TransactionsService {
 
       if( !productToBeRefunded ) {
         
-        this.errors.push( `Currently, the respective product/s doesn't exist for the operation` ) ;
+        this.errors.push( `Los productos indicados ya no existen` ) ;
   
         throw new NotFoundException( this.errors ) ;
       }
@@ -295,7 +295,7 @@ export class TransactionsService {
 
       if( !transactionContentsToDelete ){
         
-        this.errors.push( `The respective contents doesn't exist in the #${transaction.id} transaction` ) ;
+        this.errors.push( `El detalle indicado no existe en la transacción #${transaction.id}` ) ;
   
         throw new NotFoundException( this.errors ) ;
       }
@@ -306,7 +306,7 @@ export class TransactionsService {
 
     await this.transactionRepository$.remove( transaction ) ;
 
-    return {message: `#${id} Transaction deleted`}
+    return {message: `Transacción #${id} eliminada`}
 
   }
 
@@ -328,7 +328,7 @@ export class TransactionsService {
       }
     ) ;
 
-    if(!transaction) throw new NotFoundException( `Transaction #${transactionId} not founded` );
+    if(!transaction) throw new NotFoundException( `La transacción #${transactionId} no existe` );
 
     if( transaction.status === TransactionStatusEnum.APPROVED ) return transaction ; // Mercado Pago puede reenviar el mismo webhook
 
@@ -347,7 +347,7 @@ export class TransactionsService {
           await entityManager.save( transaction )
 
 
-          throw new BadRequestException( `Not enough stock to approve transaction #${transactionId}` ) ;
+          throw new BadRequestException( `No hay stock suficiente para aprobar la transacción #${transactionId}` ) ;
 
         }
 
@@ -378,7 +378,7 @@ export class TransactionsService {
     const transaction = await this.transactionRepository$.findOneBy( {id: transactionId} ) ;
 
 
-    if( !transaction ) throw new NotFoundException( `Transaction #${transactionId} not founded` ) ;
+    if( !transaction ) throw new NotFoundException( `La transacción #${transactionId} no existe` ) ;
 
 
     transaction.status = TransactionStatusEnum.REJECTED ;

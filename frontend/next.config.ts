@@ -13,14 +13,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "clothes-eccom-nest-images.s3.us-east-2.amazonaws.com",
+        hostname: "mcleams-products-images.s3.us-east-2.amazonaws.com",
         pathname: "/products/**"
       },
-
-      {
-        protocol: "https",
-        hostname: "https://winter-cloths-eccom.onrender.com",
-      }
       // duda?¿
       /*
       {

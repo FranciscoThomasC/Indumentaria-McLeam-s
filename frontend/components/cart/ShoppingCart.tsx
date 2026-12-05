@@ -11,17 +11,17 @@ export default function ShoppingCart () {
 
     const pathname = usePathname() ;
 
-    const isOrdersRoute = pathname === "/account/orders" ;
+    const isOrdersRoute = pathname === "/mi-cuenta/pedidos" ;
 
 
     if( isOrdersRoute ) {
 
         if( contents.length === 0 ) {
-            return ( <main>  <p className="text-xl text-center text-gray-900">The cart is empty</p></main> ) ;
+            return ( <main>  <p className="text-xl text-center text-gray-900">El carrito está vacío</p></main> ) ;
         }
 
         return (
-            <main className="flex items-center justify-center gap-2 text-gray-900" title="Products in current cart">
+            <main className="flex items-center justify-center gap-2 text-gray-900" title="Productos en el carrito">
                 <ShoppingBagIcon className="w-8 h-8" />
                 <span className="text-md font-bold rounded-full p-2 border border-gray-800">{contents.length}</span>
             </main>
@@ -37,7 +37,7 @@ export default function ShoppingCart () {
 
             {
                 contents.length === 0
-                    ? <p className="text-xl text-center text-gray-900">The cart is empty</p>
+                    ? <p className="text-xl text-center text-gray-900">El carrito está vacío</p>
                     : <ProductsInCartSection />
             }
 

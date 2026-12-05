@@ -42,7 +42,7 @@ export default function ShoppingCartItem ( {item} : itemPropsT ) {
 
                 <Image 
                     src={item.image} 
-                    alt={`Image for the Product: ${item.name}`}
+                    alt={`Imagen del producto: ${item.name}`}
                     width={100}
                     height={100}
                     priority

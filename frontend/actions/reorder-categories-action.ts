@@ -35,7 +35,7 @@ export async function reorderCategories ( ids : number[], accessToken : string |
 
         if( !errors.success ) {
             return {
-                errors: [ "The new order could not be saved" ], success: ""
+                errors: [ "No se pudo guardar el nuevo orden" ], success: ""
             }
         }
 
@@ -54,7 +54,7 @@ export async function reorderCategories ( ids : number[], accessToken : string |
 
     return {
         errors: [],
-        success: "Categories order saved"
+        success: "Orden de categorías guardado"
     }
 
 }

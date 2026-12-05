@@ -76,7 +76,7 @@ export class CategoriesService {
         .getOne()
       ;
 
-      if( !categoryFiltered ) throw new NotFoundException( "The category doesn't exist" ) ;
+      if( !categoryFiltered ) throw new NotFoundException( "La categoría no existe" ) ;
 
       return categoryFiltered
 
@@ -84,7 +84,7 @@ export class CategoriesService {
 
     const category = await this.categoryRepository$.findOne( {where: {id}} ) ;
 
-    if( !category )  throw new NotFoundException( "The category doesn't exist" )  //404 ; 
+    if( !category )  throw new NotFoundException( "La categoría no existe" )  //404 ; 
 
     return category    
 
@@ -109,7 +109,7 @@ export class CategoriesService {
 
     await this.categoryRepository$.remove( category )
 
-    return `Category #${id} deleted`
+    return `Categoría #${id} eliminada`
 
   }
 
@@ -122,7 +122,7 @@ export class CategoriesService {
     const includesEveryCategory = ids.length === categories.length  &&  categories.every( (category) => ids.includes( category.id ) ) ;
 
 
-    if( !includesEveryCategory ) throw new BadRequestException( "The new order must include every category exactly once" ) ;
+    if( !includesEveryCategory ) throw new BadRequestException( "El nuevo orden debe incluir cada categoría exactamente una vez" ) ;
 
 
 
@@ -136,7 +136,7 @@ export class CategoriesService {
 
     } )
 
-    return {message: "Categories order updated"}
+    return {message: "Orden de categorías actualizado"}
 
   }
 

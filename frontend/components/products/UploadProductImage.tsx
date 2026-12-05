@@ -28,7 +28,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
 
         if( remainingSlots <= 0 ) {
             
-            toast.error( `You can only upload up to ${MAX_PRODUCT_IMAGES} images` )
+            toast.error( `Podés subir hasta ${MAX_PRODUCT_IMAGES} imágenes` )
             
             return
         }
@@ -50,7 +50,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
 
         } catch {
 
-            toast.error( "Can't upload the images" )
+            toast.error( "No se pudieron subir las imágenes" )
 
         }
 
@@ -107,7 +107,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
         <main className="space-y-1">
 
             <label className="block text-md leading-6 text-stone-800 font-semibold">
-                Product Images (up to {MAX_PRODUCT_IMAGES})
+                Imágenes del producto (hasta {MAX_PRODUCT_IMAGES})
             </label>
 
             <article
@@ -121,16 +121,16 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
 
                 <input {...getInputProps()} />
 
-                {isDragAccept && (<p>Drop the images</p>)}
+                {isDragAccept && (<p>Soltá las imágenes</p>)}
 
-                {isDragReject && (<p>Invalid File</p>)}
+                {isDragReject && (<p>Archivo inválido</p>)}
 
                 {!isDragActive && 
                     (
                         <p>
                             { imageUrls.length >= MAX_PRODUCT_IMAGES
-                                                ? "Maxium images reached"
-                                                : `Drag and drop up to ${MAX_PRODUCT_IMAGES - imageUrls.length} more image(s) here`
+                                                ? "Llegaste al máximo de imágenes"
+                                                : `Arrastrá y soltá acá hasta ${MAX_PRODUCT_IMAGES - imageUrls.length} imagen(es) más`
                             }
                         </p>
                         
@@ -142,7 +142,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
             {imageUrls.length > 0 && (
                 <article className="py-5 space-y-3" >
 
-                    <p className="font-bold text-teal-950">Product Images — first one is the cover</p>
+                    <p className="font-bold text-teal-950">Imágenes del producto: la primera es la portada</p>
 
                     <div className="flex gap-3">
 
@@ -152,7 +152,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
                                 
                                 <Image
                                     src={url}
-                                    alt={`Product image ${index + 1}`}
+                                    alt={`Imagen del producto ${index + 1}`}
                                     className="object-cover"
                                     sizes="150px"
                                     fill
@@ -163,7 +163,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
                                     type="button"
                                     onClick={ () => handleRemoveImage(url) }
                                     className="absolute -top-2 -right-2 bg-red-600 hover:bg-red-700 text-white rounded-full p-1 shadow"
-                                    aria-label="Remove image"
+                                    aria-label="Quitar imagen"
                                 >
                                     <XMarkIcon className="w-4 h-4" />
                                 </button>
@@ -176,7 +176,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
                                         onClick={ () => handleMoveImage( index, -1 ) }
                                         disabled={index === 0}
                                         className="bg-amber-100/90 rounded-full p-1 shadow disabled:opacity-30"
-                                        aria-label="Move left"
+                                        aria-label="Mover a la izquierda"
                                     >
 
                                         <ChevronLeftIcon className="w-4 h-4 text-gray-700" />
@@ -189,7 +189,7 @@ export default function UploadProductImage ( {currentImages} : uploadProductImag
                                         onClick={ () => handleMoveImage( index, 1 ) }
                                         disabled={index === imageUrls.length - 1}
                                         className="bg-white/90 rounded-full p-1 shadow disabled:opacity-30"
-                                        aria-label="Move right"
+                                        aria-label="Mover a la derecha"
                                     >
                                         <ChevronRightIcon className="w-4 h-4 text-gray-700" />
                                     </button>

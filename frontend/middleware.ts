@@ -7,9 +7,9 @@ export function middleware( request : NextRequest ) {
 
     if( !hasSession ) {
 
-        const loginUrl = new URL( "/login", request.url ) ;
+        const loginUrl = new URL( "/ingresar", request.url ) ;
 
-        loginUrl.searchParams.set( "redirectTo", request.nextUrl.pathname ) ;
+        loginUrl.searchParams.set( "volverA", request.nextUrl.pathname ) ;
 
         
         return NextResponse.redirect(loginUrl) ;

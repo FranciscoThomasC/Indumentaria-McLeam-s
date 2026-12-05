@@ -59,7 +59,7 @@ export default function EditProfileForm ( {children} : childrenProps ) {
 
         return (
             <p className="text-lg">
-                You need to <Link href="/login" className="text-indigo-600 font-bold">sign in</Link> to edit your profile.
+                Tenés que <Link href="/ingresar" className="text-indigo-600 font-bold">iniciar sesión</Link> para editar tu perfil.
             </p>
         )
 
@@ -75,7 +75,7 @@ export default function EditProfileForm ( {children} : childrenProps ) {
             <input
                 type="submit"
                 className="rounded bg-lime-400 font-bold py-2 w-full cursor-pointer"
-                value="Save Changes"
+                value="Guardar cambios"
             />
 
         </form>

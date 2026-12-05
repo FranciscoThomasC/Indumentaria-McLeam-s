@@ -6,10 +6,10 @@ import IconButton from "@mui/material/IconButton"
 import Menu from "@mui/material/Menu"
 import MenuItem from "@mui/material/MenuItem"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
-import { categoryT } from "@/src/schema"
+import type { storeCategoryT } from "@/src/categories"
 
 type categoriesOverflowMenuPropsT = {
-    categories : categoryT[]
+    categories : storeCategoryT[]
 }
 
 export default function CategoriesOverflowMenu ( {categories} : categoriesOverflowMenuPropsT ) {
@@ -26,8 +26,8 @@ export default function CategoriesOverflowMenu ( {categories} : categoriesOverfl
         <>
             <IconButton
                 onClick={handleOpen}
-                title="View more categories"
-                aria-label="More categories"
+                title="Ver más categorías"
+                aria-label="Más categorías"
                 aria-controls={isOpen ? "categories-overflow-menu" : undefined}
                 aria-haspopup="true"
                 aria-expanded={isOpen ? "true" : undefined}
@@ -65,7 +65,7 @@ export default function CategoriesOverflowMenu ( {categories} : categoriesOverfl
                         key={category.id}
                         onClick={handleClose}
                         component={Link}
-                        href={`/${category.id}`}
+                        href={`/${category.slug}`}
                         sx={{
                             color: "#F1F5F9", // tailwind text-slate-100
                             fontWeight: 700, // tailwind font-bold

@@ -14,7 +14,7 @@ export default function CategoryForm ( {category} : categoryFormPropsT ) {
             <article className="space-y-2">
             
                 <label htmlFor="name" className="block text-stone-800 font-semibold">
-                    Name of Category
+                    Nombre de la categoría
                 </label>
 
 
@@ -22,7 +22,7 @@ export default function CategoryForm ( {category} : categoryFormPropsT ) {
                     id="name"
                     type="text"
                     name="name"
-                    placeholder="Name of Category"
+                    placeholder="Nombre de la categoría"
                     className="border border-gray-300 w-full p-2"
                     defaultValue={category?.name}
                 />

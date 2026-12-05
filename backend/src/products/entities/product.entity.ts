@@ -1,43 +1,44 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm"
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm"
 import { categoryIdProductSchema, descriptionProductSchema, imagesProductSchema, inventoryProductSchema, isActiveProductSchema, priceProductSchema, productNameSchema } from "../schemas/products.schema"
 import { Category } from "src/categories/entities/category.entity"
 
 
-@Entity()
+@Entity( "productos" )
 export class Product {
 
     @PrimaryGeneratedColumn()
     id!:number
 
-    @Column( productNameSchema )
+    @Column( {...productNameSchema, name: "nombre"} )
     name! : string
 
 
-    @Column( imagesProductSchema )
+    @Column( {...imagesProductSchema, name: "imagenes"} )
     images! : string[]
 
 
-    @Column( descriptionProductSchema )
+    @Column( {...descriptionProductSchema, name: "descripcion"} )
     description! : string | null
 
 
-    @Column( priceProductSchema )
+    @Column( {...priceProductSchema, name: "precio"} )
     price! : number
 
 
-    @Column( inventoryProductSchema )
+    @Column( {...inventoryProductSchema, name: "stock"} )
     inventory! : number
 
 
-    @Column( isActiveProductSchema )
+    @Column( {...isActiveProductSchema, name: "activo"} )
     isActive! : boolean
 
 
     @ManyToOne( () => Category )
+    @JoinColumn( {name: "categoria_id"} )
     category! : Category
 
 
-    @Column( categoryIdProductSchema )
+    @Column( {...categoryIdProductSchema, name: "categoria_id"} )
     categoryId! : number
 
 

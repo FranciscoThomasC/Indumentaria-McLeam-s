@@ -5,40 +5,40 @@ import { Product } from "src/products/entities/product.entity";
 import { User } from "src/users/entities/user.entity";
 import { TransactionStatusEnum } from "../types/transaction-status.type";
 
-@Entity()
+@Entity( "transacciones" )
 export class Transaction {
 
     @PrimaryGeneratedColumn()
     id! : number
 
     @ManyToOne( () => User, user_TransactionSchema )
-    @JoinColumn( {name: 'userId'} )
+    @JoinColumn( {name: 'usuario_id'} )
     user! : User
 
-    @Column()
+    @Column( {name: 'usuario_id'} )
     userId! : string
 
-    @Column( total_TransactionsSchema )
+    @Column( {...total_TransactionsSchema, name: "total"} )
     total! : number
 
-    @Column( cupon_TransactionSchema )
+    @Column( {...cupon_TransactionSchema, name: "cupon"} )
     cupon! : string ;
 
-    @Column( discount_TransactionSchema )
+    @Column( {...discount_TransactionSchema, name: "descuento"} )
     discount! : number
 
 
-    @Column( status_TransactionSchema )
+    @Column( {...status_TransactionSchema, name: "estado"} )
     status! : TransactionStatusEnum
 
-    @Column( mercadoPagoPreferenceId_TransactionSchema )
+    @Column( {...mercadoPagoPreferenceId_TransactionSchema, name: "mp_preferencia_id"} )
     mercadoPagoPreferenceId! : string | null
 
-    @Column( mercadoPagoPaymentId_TransactionSchema )
+    @Column( {...mercadoPagoPaymentId_TransactionSchema, name: "mp_pago_id"} )
     mercadoPagoPaymentId! : string | null
 
 
-    @Column( date_TransactionSchema )
+    @Column( {...date_TransactionSchema, name: "fecha"} )
     transactionDate! : Date
 
     @OneToMany( () => TransactionContents, ( transactionContents ) => transactionContents.transaction )
@@ -46,22 +46,24 @@ export class Transaction {
 }
 
 
-@Entity()
+@Entity( "detalles_transaccion" )
 export class TransactionContents {
 
     @PrimaryGeneratedColumn()
     id! : number
 
-    @Column( quantity_TransactionContentsSchema )
+    @Column( {...quantity_TransactionContentsSchema, name: "cantidad"} )
     quantity! : number
 
-    @Column( priceAtTransactionDate_TransactionContentsSchema )
+    @Column( {...priceAtTransactionDate_TransactionContentsSchema, name: "precio_unitario"} )
     priceAtTransactionDate! : number
 
     @ManyToOne( () => Product, ( product ) => product.id , {cascade: true})
+    @JoinColumn( {name: "producto_id"} )
     product! : Product
 
     @ManyToOne( () => Transaction , ( transaction ) => transaction.contents, {cascade: true} )
+    @JoinColumn( {name: "transaccion_id"} )
     transaction! : Transaction
 
 }

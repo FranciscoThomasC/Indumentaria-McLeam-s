@@ -73,20 +73,20 @@ export class AllExeptionsFilter implements ExceptionFilter {
 
             if( code === PG_UNIQUE_VIOLATION ) {
 
-                return this.buildError( HttpStatus.CONFLICT, "A record with that value already exists", "Conflict" )
+                return this.buildError( HttpStatus.CONFLICT, "Ya existe un registro con ese valor", "Conflict" )
 
             }
 
             if( code === PG_FOREIGN_KEY_VIOLATION ) {
 
-                return this.buildError( HttpStatus.CONFLICT, "This operation conflicts with related records", "Conflict" )
+                return this.buildError( HttpStatus.CONFLICT, "La operación entra en conflicto con registros relacionados", "Conflict" )
 
             }
 
         }
 
 
-        return this.buildError( HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error", "Internal Server Error" )
+        return this.buildError( HttpStatus.INTERNAL_SERVER_ERROR, "Error interno del servidor", "Internal Server Error" )
 
     }
 

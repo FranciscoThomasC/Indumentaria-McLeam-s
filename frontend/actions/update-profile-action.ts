@@ -41,7 +41,7 @@ export async function updateProfile( accessToken : string | null, prevState : ac
 
         const messages = Array.isArray( errorBody.message?.message )
             ? errorBody.message.message
-            : [ errorBody.message?.message ?? "Something went wrong" ] ;
+            : [ errorBody.message?.message ?? "Algo salió mal" ] ;
 
         return {
             errors: messages,
@@ -54,7 +54,7 @@ export async function updateProfile( accessToken : string | null, prevState : ac
 
     return {
         errors: [],
-        success: "Profile updated successfully",
+        success: "Perfil actualizado",
         updatedUser
     }
 

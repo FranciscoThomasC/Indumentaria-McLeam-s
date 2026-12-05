@@ -72,7 +72,7 @@ export async function addNewProduct( accessToken : string | null , prevState : a
 
     return{
         errors: [] ,
-        success: `Product ${response.name} added successfully` // response.message
+        success: `Producto ${response.name} agregado` // response.message
     }
 
 }

@@ -47,7 +47,7 @@ export class PaymentsService {
       items.push(
         {
           id: `cupon-${transaction.cupon}`,
-          title: `Discount coupon ${transaction.cupon}`,
+          title: `Cupón de descuento ${transaction.cupon}`,
           quantity: 1,
           unit_price: -transaction.discount,
           currency_id: "ARS"
@@ -63,9 +63,9 @@ export class PaymentsService {
           external_reference: String(transaction.id),
           notification_url: `${backendUrl}/payments/webhook`,
           back_urls: {
-            success: `${siteUrl}/checkout/success`,
-            failure: `${siteUrl}/checkout/failure`,
-            pending: `${siteUrl}/checkout/pending`
+            success: `${siteUrl}/compra/exitosa`,
+            failure: `${siteUrl}/compra/fallida`,
+            pending: `${siteUrl}/compra/pendiente`
           }
         }
                   // auto_return: "approved"  <- activalo solo cuando SITE_URL sea una URL publica https (no localhost), ver paso 7
