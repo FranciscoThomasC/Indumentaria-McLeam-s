@@ -58,7 +58,8 @@ export default function StoreContent  ( {children} : childrenProps ) {
             </article>
 
             {/* La columna ocupa todo el alto; el carrito queda pegado arriba mientras se baja la página */}
-            <aside className="bg-stone-100" >
+            {/* Sombra sutil en el borde izquierdo, hacia afuera y hacia adentro (stone-700 = rgb 68 64 60) */}
+            <aside className="bg-stone-100 md:shadow-[-6px_0_10px_-6px_rgba(68,64,60,0.35),inset_6px_0_10px_-6px_rgba(68,64,60,0.25)]" >
                 <div className="md:sticky md:top-0 md:max-h-screen md:overflow-y-auto pt-10 pb-10 px-5" >
                     <ShoppingCart/>
                 </div>
